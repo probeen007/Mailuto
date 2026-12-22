@@ -7,7 +7,7 @@ import { INTERVALS } from "@/lib/intervals";
 import { nextCycle, shortDay } from "@/lib/schedule";
 
 const MONTHLY = INTERVALS[1];
-const PEOPLE = [["Asha", "Web hosting", 3], ["Bikram", "Gym pass", 8], ["Mei", "Studio rent", 15]] as const;
+const PEOPLE = [["Emma", "Web hosting", 3], ["Lucas", "Gym pass", 8], ["Sofia", "Studio rent", 15]] as const;
 const FACTS = [
   ["See every sent email", "The history keeps a copy of each email and the time it was sent."],
   ["Find failed emails", "Mailuto tries a failed email three times, then lists it on your dashboard with the reason."],

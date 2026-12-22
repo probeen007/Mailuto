@@ -75,7 +75,7 @@ export default function SubscriberModal({ subscriber, onClose, defaultGroupId = 
             {extras.map(([k, v], i) => (
               <div key={i} className="flex gap-2">
                 <input className="input min-w-0" aria-label="Detail name" placeholder="amount" value={k} onChange={(e) => setExtras(extras.map((x, j) => (j === i ? [e.target.value.replace(/\W/g, ""), x[1]] : x)))} />
-                <input className="input min-w-0" aria-label="Detail value" placeholder="Rs 500" value={v} onChange={(e) => setExtras(extras.map((x, j) => (j === i ? [x[0], e.target.value] : x)))} />
+                <input className="input min-w-0" aria-label="Detail value" placeholder="$45" value={v} onChange={(e) => setExtras(extras.map((x, j) => (j === i ? [x[0], e.target.value] : x)))} />
                 <button type="button" className="btn-icon shrink-0" aria-label={`Remove ${k || "detail"}`} onClick={() => setExtras(extras.filter((_, j) => j !== i))}><X className="h-4 w-4" /></button>
               </div>
             ))}

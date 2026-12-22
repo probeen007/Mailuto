@@ -7,7 +7,7 @@ import { dayAt, INK, Month, PEOPLE, SOFT, TINT, VIOLET } from "@/components/art/
 const STEPS = [
   { title: "Write the email", text: "Drag in text, pictures and buttons. Add a name or due date with one tap, and Mailuto fills it in for each person." },
   { title: "Add people to a group", text: "The group sets which email they get and how often. Add people one at a time or import a CSV file." },
-  { title: "Set each person's date", text: "Asha can be due on the 4th and Mei on the 22nd. Both get the same email." },
+  { title: "Set each person's date", text: "Emma can be due on the 4th and Sofia on the 22nd. Both get the same email." },
   { title: "Mailuto sends it", text: "The email goes out on the date, and Mailuto sets the next one. The history keeps a copy." },
 ];
 

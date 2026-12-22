@@ -2,9 +2,9 @@ export const INK = "#1a1a24", SOFT = "#575766", LINE = "#e2e2e9", VIOLET = "#5b3
 
 /** Example people. `next` is 30 days after `day` in January. */
 export const PEOPLE = [
-  { name: "Asha", email: "asha@example.com", service: "Web hosting", day: 4, next: "3 Feb" },
-  { name: "Bikram", email: "bikram@example.com", service: "Gym pass", day: 14, next: "13 Feb" },
-  { name: "Mei", email: "mei@example.com", service: "Studio rent", day: 22, next: "21 Feb" },
+  { name: "Emma", email: "emma@example.com", service: "Web hosting", day: 4, next: "3 Feb" },
+  { name: "Lucas", email: "lucas@example.com", service: "Gym pass", day: 14, next: "13 Feb" },
+  { name: "Sofia", email: "sofia@example.com", service: "Studio rent", day: 22, next: "21 Feb" },
 ];
 
 /** Centre of a day in <Month>. January 2027 starts on a Friday; weeks start on Monday. */

@@ -18,7 +18,7 @@ function Printed({ children }: { children: string }) {
 }
 
 export default function TryIt() {
-  const [name, setName] = useState("Asha");
+  const [name, setName] = useState("Emma");
   const [service, setService] = useState("web hosting");
   const [first, setFirst] = useState("");
   const [repeat, setRepeat] = useState(INTERVALS[1]);

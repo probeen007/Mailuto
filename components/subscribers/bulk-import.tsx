@@ -10,14 +10,14 @@ import type { Group } from "@/components/groups/group-modal";
 
 interface Result { success: number; failed: number; errors: { row: number; email: string; error: string }[] }
 
-/** A ready-to-edit sheet with real future dates, one extra column and one quoted value. */
+/** A ready-to-edit sheet with real future dates and one extra column. */
 function sampleSheet() {
   const day = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
   return "\uFEFF" + [
     "name,email,service,nextSendDate,nextDate,amount",
-    `Asha Rai,asha@example.com,Web hosting,${day(7)},${day(14)},"Rs 4,500"`,
-    `Bikram Shah,bikram@example.com,Gym pass,${day(10)},${day(12)},"Rs 1,200"`,
-    `Asha Rai,asha@example.com,Domain name,${day(30)},${day(37)},"Rs 1,800"`,
+    `Emma Wilson,emma@example.com,Web hosting,${day(7)},${day(14)},$120`,
+    `Lucas Martin,lucas@example.com,Gym pass,${day(10)},${day(12)},$45`,
+    `Emma Wilson,emma@example.com,Domain name,${day(30)},${day(37)},$18`,
   ].join("\r\n");
 }
 
