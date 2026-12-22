@@ -24,7 +24,7 @@ export default function Control() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="in-control" className="mx-auto max-w-7xl px-4 pb-14 md:pb-20">
+      <section id="in-control" className="mx-auto max-w-7xl px-4 py-14 md:py-20">
         <div className="grid gap-x-12 gap-y-7 rounded-xl bg-white p-5 ring-1 ring-line sm:p-10 lg:grid-cols-[2fr_3fr] lg:items-center">
           <div>
           <h2 className="max-w-[20ch] text-3xl font-semibold tracking-tight md:text-4xl">Skip the email when someone pays</h2>

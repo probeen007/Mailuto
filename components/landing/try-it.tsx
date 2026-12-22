@@ -31,7 +31,7 @@ export default function TryIt() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="try-it" className="mx-auto max-w-7xl px-4 py-14 md:py-20">
+      <section id="try-it" className="days bg-primary-100"><div className="mx-auto max-w-7xl px-4 py-14 md:py-20">
         <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Try it with your own details</h2>
         <p className="mt-3 max-w-[55ch] text-lg text-ink-soft">The email updates as you type. Nothing is sent.</p>
 
@@ -50,7 +50,7 @@ export default function TryIt() {
             </fieldset>
           </div>
 
-          <div className="flex flex-col justify-center gap-8 rounded-xl bg-primary-100 p-5 sm:p-8">
+          <div className="flex flex-col justify-center gap-8 rounded-xl bg-primary-800 p-5 sm:p-8">
             <div className="mx-auto w-full max-w-lg rounded-xl bg-white ring-1 ring-line p-6 text-lg leading-loose sm:p-8">
               <p>Hi <Printed>{name.trim() || "there"}</Printed>,</p>
               <p>
@@ -61,7 +61,7 @@ export default function TryIt() {
             </div>
 
             <div>
-              <p className="mb-3 font-semibold">Send dates</p>
+              <p className="mb-3 font-semibold text-white">Send dates</p>
               <ol className="grid min-h-[68px] grid-cols-2 gap-3 sm:grid-cols-4">
                 {dates.map((d, i) => (
                   <motion.li key={d.toISOString()} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
@@ -74,7 +74,7 @@ export default function TryIt() {
             </div>
           </div>
         </div>
-      </section>
+      </div></section>
     </MotionConfig>
   );
 }

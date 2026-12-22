@@ -97,11 +97,11 @@ export default function Story() {
   const heading = "How it works";
   return (
     <MotionConfig reducedMotion="user">
-      <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-16 px-4 pt-12 md:pt-14">
+      <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-16 px-4 py-12 md:py-14">
         {/* Phones and tablets: the drawing sticks while the steps pass under it */}
         <div className="lg:hidden">
           <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">{heading}</h2>
-          <div className="sticky top-16 z-10 -mx-4 mt-2 h-[42vh] bg-paper px-4 py-2"><Stage step={step} /></div>
+          <div className="sticky top-16 z-10 -mx-4 mt-2 h-[42vh] bg-white px-4 py-2"><Stage step={step} /></div>
           <ol>
             {STEPS.map((s, i) => (
               <motion.li key={s.title} onViewportEnter={() => setStep(i)} viewport={{ margin: "-55% 0px -40% 0px" }} className="flex min-h-[38vh] flex-col justify-center">
@@ -118,14 +118,14 @@ export default function Story() {
             <motion.div key={s.title} id={`step-${i}`} aria-hidden="true" onViewportEnter={() => setStep(i)} viewport={{ margin: "-50% 0px -50% 0px" }} className="pointer-events-none absolute inset-x-0"
               style={{ top: i ? `calc(50vh + ${(i - 0.5) * TRAVEL}vh)` : 0, height: i === 0 ? `calc(50vh + ${TRAVEL / 2}vh)` : i === STEPS.length - 1 ? undefined : `${TRAVEL}vh`, bottom: i === STEPS.length - 1 ? 0 : undefined }} />
           ))}
-          <div className="sticky top-20 grid h-[min(calc(100dvh-6rem),600px)] grid-cols-2 items-center gap-10 overflow-hidden rounded-xl bg-white px-10 py-6 ring-1 ring-line">
+          <div className="sticky top-20 grid h-[min(calc(100dvh-6rem),600px)] grid-cols-2 items-center gap-10 overflow-hidden rounded-xl bg-primary-50 px-10 py-6 ring-1 ring-line">
             <div>
               <h2 className="text-3xl font-semibold tracking-tight xl:text-4xl">{heading}</h2>
               <ol className="mt-6 space-y-1.5">
                 {STEPS.map((s, i) => (
                   <li key={s.title}>
                     <button type="button" aria-current={step === i ? "step" : undefined} onClick={() => document.getElementById(`step-${i}`)?.scrollIntoView({ block: "center" })}
-                      className="w-full rounded-lg px-4 py-2.5 text-left transition-colors duration-300 hover:bg-primary-50 aria-[current]:bg-primary-100">
+                      className="w-full rounded-lg px-4 py-2.5 text-left transition-colors duration-300 hover:bg-primary-100 aria-[current]:bg-primary-200">
                       <span className={`block text-xl font-semibold transition-colors duration-300 ${step === i ? "text-primary-700" : ""}`}>{s.title}</span>
                       <span className="mt-0.5 block leading-snug text-ink-soft">{s.text}</span>
                     </button>

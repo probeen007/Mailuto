@@ -9,8 +9,8 @@ const config: Config = {
     extend: {
       colors: {
         ink: { DEFAULT: "#1a1a24", soft: "#575766" },
-        paper: "#f7f7f9",
-        line: "#e2e2e9",
+        paper: "#f3f1ff",
+        line: "#dedaf0",
         // Brand violet, taken from the logo
         primary: {
           50: "#f3f1ff", 100: "#e9e5ff", 200: "#d5ceff", 300: "#b7abff", 400: "#937eff",

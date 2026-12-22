@@ -9,16 +9,16 @@ import TryIt from "@/components/landing/try-it";
 import Control from "@/components/landing/control";
 
 const KINDS = [
-  { title: "Drag and drop", text: "Move text, pictures and buttons into place. A preview updates next to them.", Art: BlocksArt, box: "md:col-span-3 bg-white ring-1 ring-line" },
-  { title: "Just type", text: "Write a plain note, like a normal email.", Art: TextArt, box: "md:col-span-2 bg-white ring-1 ring-line" },
-  { title: "Paste HTML", text: "Paste the code of an email you already have.", Art: HtmlArt, box: "md:col-span-2 bg-white ring-1 ring-line" },
-  { title: "Import your list", text: "Upload a CSV file. You can use extra columns, such as an amount, in the email.", Art: CsvArt, box: "md:col-span-3 bg-white ring-1 ring-line" },
+  { title: "Drag and drop", text: "Move text, pictures and buttons into place. A preview updates next to them.", Art: BlocksArt, box: "md:col-span-3 bg-primary-200" },
+  { title: "Just type", text: "Write a plain note, like a normal email.", Art: TextArt, box: "md:col-span-2 bg-primary-100" },
+  { title: "Paste HTML", text: "Paste the code of an email you already have.", Art: HtmlArt, box: "md:col-span-2 bg-primary-100" },
+  { title: "Import your list", text: "Upload a CSV file. You can use extra columns, such as an amount, in the email.", Art: CsvArt, box: "md:col-span-3 bg-primary-200" },
 ];
 
 export default function HomePage() {
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-line bg-paper">
+      <header className="sticky top-0 z-50 border-b border-line bg-white">
         <nav aria-label="Main" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4">
           <Link href="/" aria-label="Mailuto home"><Logo /></Link>
           <div className="flex items-center gap-1 sm:gap-3">
@@ -29,16 +29,16 @@ export default function HomePage() {
         </nav>
       </header>
 
-      <main className="overflow-x-clip">
-        <section className="border-b border-line bg-primary-50"><div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 md:grid-cols-2 md:py-14 lg:gap-14">
+      <main className="bg-white overflow-x-clip">
+        <section className="days days-dark text-white"><div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 md:grid-cols-2 md:py-14 lg:gap-14">
           <div className="animate-slide-up">
             <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">Email reminders, sent on the day you choose</h1>
-            <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-ink-soft">
+            <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-primary-100">
               Write one email and add your customers. Mailuto fills in each name and due date, then sends it.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <SignInButton className="btn-primary px-6 text-lg">Sign in with Google <ArrowRight className="h-5 w-5" aria-hidden="true" /></SignInButton>
-              <a href="#try-it" className="btn-secondary px-6 text-lg">Try it first</a>
+              <SignInButton className="btn bg-white px-6 text-lg text-primary-800 hover:bg-primary-100">Sign in with Google <ArrowRight className="h-5 w-5" aria-hidden="true" /></SignInButton>
+              <a href="#try-it" className="btn px-6 text-lg text-white ring-1 ring-inset ring-white/50 hover:bg-white/10">Try it first</a>
             </div>
           </div>
           <Scene className="w-full" />
@@ -48,28 +48,28 @@ export default function HomePage() {
         <TryIt />
         <Control />
 
-        <section className="mx-auto max-w-7xl px-4">
+        <section className="mx-auto max-w-7xl px-4 pb-14 md:pb-20">
           <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Write an email or import a list</h2>
           <div className="mt-7 grid gap-4 md:grid-cols-5">
             {KINDS.map(({ title, text, Art, box }) => (
               <article key={title} className={`reveal flex flex-col rounded-xl p-6 ${box}`}>
                 <Art className="mb-4 h-40 w-full" />
                 <h3 className="text-2xl font-semibold">{title}</h3>
-                <p className="mt-1.5 max-w-[46ch] text-ink-soft">{text}</p>
+                <p className="mt-1.5 max-w-[46ch]">{text}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 py-14 md:py-20">
-          <div className="reveal flex flex-col items-start justify-between gap-6 rounded-xl bg-primary-100 p-8 md:flex-row md:items-center md:px-12 md:py-10">
+        <section className="days days-dark text-white">
+          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-14 md:flex-row md:items-center md:py-20">
             <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Set up your first reminder</h2>
-            <SignInButton className="btn-primary px-6 text-lg">Sign in with Google <ArrowRight className="h-5 w-5" aria-hidden="true" /></SignInButton>
+            <SignInButton className="btn bg-white px-6 text-lg text-primary-800 hover:bg-primary-100">Sign in with Google <ArrowRight className="h-5 w-5" aria-hidden="true" /></SignInButton>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-line">
+      <footer className="bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-ink-soft">
           <Logo className="text-xl" />
           <a href="mailto:support@mailuto.com" className="py-2 font-semibold hover:text-primary-700">Support</a>
