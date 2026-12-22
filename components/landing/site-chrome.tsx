@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CodeXml } from "lucide-react";
 import SignInButton from "@/components/auth/sign-in-button";
 import Logo from "@/components/art/logo";
 import { SUPPORT_EMAIL } from "@/lib/site";
@@ -27,7 +28,10 @@ export function SiteFooter() {
         <Link href="/" aria-label="Mailuto home"><Logo className="text-xl" /></Link>
         <Link href="/payment-reminder-email-templates" className={LINK}>Payment reminder email templates</Link>
         <a href={`mailto:${SUPPORT_EMAIL}`} className={LINK}>Support</a>
-        <p className="text-sm">© {new Date().getFullYear()} Mailuto. Made by <a href="https://www.prabin-bhattarai.com.np/" className="inline-block py-2 font-semibold underline underline-offset-4 hover:text-primary-700">Prabin Bhattarai</a></p>
+        <div className="flex items-center gap-2 text-sm">
+          <p>© {new Date().getFullYear()} Mailuto</p>
+          <a href="https://www.prabin-bhattarai.com.np/" target="_blank" rel="noopener" title="Developer portfolio" aria-label="Developer portfolio" className="grid h-11 w-11 place-items-center rounded-lg hover:text-primary-700"><CodeXml size={20} aria-hidden /></a>
+        </div>
       </div>
     </footer>
   );
