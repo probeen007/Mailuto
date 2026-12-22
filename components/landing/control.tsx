@@ -27,7 +27,7 @@ export default function Control() {
       <section id="in-control" className="mx-auto max-w-7xl px-4 py-14 md:py-20">
         <div className="grid gap-x-12 gap-y-7 rounded-xl bg-white p-5 ring-1 ring-line sm:p-10 lg:grid-cols-[2fr_3fr] lg:items-center">
           <div>
-          <h2 className="max-w-[20ch] text-3xl font-semibold tracking-tight md:text-4xl">Skip the email when someone pays</h2>
+          <h2 className="max-w-[20ch] text-3xl font-semibold tracking-tight md:text-4xl">Skip the reminder when a customer pays</h2>
           <p className="mt-3 max-w-[55ch] text-lg text-ink-soft">Press Paid below. That person gets no email this time, and their date moves to the next one.</p>
           </div>
           <ul className="divide-y divide-line border-y border-line lg:border-y-0">

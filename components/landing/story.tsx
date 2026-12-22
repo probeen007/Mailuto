@@ -94,7 +94,7 @@ const TRAVEL = 38;
 
 export default function Story() {
   const [step, setStep] = useState(0);
-  const heading = "How it works";
+  const heading = "How automatic email reminders work";
   return (
     <MotionConfig reducedMotion="user">
       <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-16 px-4 py-12 md:py-14">

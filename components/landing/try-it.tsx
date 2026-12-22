@@ -32,8 +32,8 @@ export default function TryIt() {
   return (
     <MotionConfig reducedMotion="user">
       <section id="try-it" className="days bg-primary-100"><div className="mx-auto max-w-7xl px-4 py-14 md:py-20">
-        <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Try it with your own details</h2>
-        <p className="mt-3 max-w-[55ch] text-lg text-ink-soft">The email updates as you type. Nothing is sent.</p>
+        <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Try a payment reminder email</h2>
+        <p className="mt-3 max-w-[55ch] text-lg text-ink-soft">Change the details and the email updates as you type. Nothing is sent.</p>
 
         <div className="mt-7 grid gap-4 lg:grid-cols-[2fr_3fr]">
           <div className="card space-y-5">
