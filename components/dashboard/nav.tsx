@@ -31,7 +31,7 @@ export default function DashboardNav({ user }: Props) {
           <nav aria-label="Main" className="hidden flex-1 gap-1 lg:flex">
             {ITEMS.map(({ href, label, Icon }) => (
               <Link key={href} href={href} aria-current={current(href)}
-                className="flex min-h-[44px] items-center gap-2 rounded-xl px-3 text-sm font-semibold text-ink-soft transition-colors hover:bg-primary-50 hover:text-ink aria-[current]:bg-primary-100 aria-[current]:text-primary-800">
+                className="flex min-h-[44px] items-center gap-2 rounded-lg px-3 text-sm font-semibold text-ink-soft transition-colors hover:bg-primary-50 hover:text-ink aria-[current]:bg-primary-100 aria-[current]:text-primary-800">
                 <Icon className="h-4 w-4" aria-hidden="true" /> {label}
               </Link>
             ))}

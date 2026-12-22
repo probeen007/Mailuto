@@ -20,7 +20,7 @@ export default function SignInButton({ children, className }: { children: React.
   return (
     <>
       <button type="button" onClick={handleClick} disabled={pending} className={className}>{children}</button>
-      {pending && createPortal(<MailLoader full label="Taking you to Google" />, document.body)}
+      {pending && createPortal(<MailLoader full label="Opening Google sign-in" />, document.body)}
     </>
   );
 }

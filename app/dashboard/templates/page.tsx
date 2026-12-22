@@ -41,14 +41,14 @@ export default function TemplatesPage() {
 
   return (
     <>
-      <PageHeader title="Templates" description="Emails you write once and send again and again.">{!!templates?.length && add}</PageHeader>
+      <PageHeader title="Templates" description="The emails your groups send.">{!!templates?.length && add}</PageHeader>
       {!templates ? (error ? <LoadError message={error} onRetry={reload} /> : <MailLoader />) : templates.length === 0 ? (
-        <EmptyState title="Write your first email" description="Drag it together or just type. Names and dates are filled in for each person.">{add}</EmptyState>
+        <EmptyState title="Write your first email" description="Drag pieces into place or type a note. Mailuto fills in each name and date.">{add}</EmptyState>
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">
           {templates.map((t) => (
             <li key={t._id} className="card flex flex-col">
-              <h2 className="break-words text-xl font-bold">{t.name}</h2>
+              <h2 className="break-words text-xl font-semibold">{t.name}</h2>
               <p className="mt-1 break-words text-ink-soft">{toFriendly(t.subject)}</p>
               <p className="mt-1 text-sm">{KINDS.find((k) => k.kind === kindOf(t))?.label}</p>
               <div className="mt-auto flex items-center gap-1 pt-5">
@@ -61,13 +61,13 @@ export default function TemplatesPage() {
         </ul>
       )}
       {choosing && (
-        <Modal title="How do you want to write it?" onClose={() => setChoosing(false)} size="lg">
+        <Modal title="Choose how to write it" onClose={() => setChoosing(false)} size="lg">
           <div className="grid gap-3 sm:grid-cols-2">
             {KINDS.map(({ kind, label, text, Art }) => (
               <button key={kind} onClick={() => { setChoosing(false); setEditing({ kind }); }}
-                className="flex items-center gap-4 rounded-xl bg-white p-3 text-left ring-1 ring-line transition-colors first:bg-primary-100 first:ring-2 first:ring-primary-600 hover:bg-primary-50 sm:first:col-span-2">
+                className="flex items-center gap-4 rounded-lg bg-white p-3 text-left ring-1 ring-line transition-colors first:bg-primary-100 first:ring-2 first:ring-primary-600 hover:bg-primary-50 sm:first:col-span-2">
                 <Art className="h-20 w-28 shrink-0" />
-                <span><span className="block font-display text-lg font-bold">{label}</span><span className="text-sm text-ink-soft">{text}</span></span>
+                <span><span className="block text-lg font-semibold">{label}</span><span className="text-sm text-ink-soft">{text}</span></span>
               </button>
             ))}
           </div>

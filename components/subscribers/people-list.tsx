@@ -66,10 +66,10 @@ export default function PeopleList({ people, pausedGroups, onChange }: { people:
           const canSkip = !!p.nextSendDate && !!groupIdOf(p) && !p.unsubscribedAt;
           const groupName = typeof p.groupId === "object" ? p.groupId?.name : undefined;
           return (
-            <li key={p._id} className={`rounded-[20px] bg-white p-4 ring-1 ring-line sm:p-5 ${busy === p._id ? "opacity-60" : ""}`}>
+            <li key={p._id} className={`rounded-xl bg-white p-4 ring-1 ring-line sm:p-5 ${busy === p._id ? "opacity-60" : ""}`}>
               <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,220px)_264px] md:items-center md:gap-6">
                 <div className="min-w-0">
-                  <p className="truncate font-display text-lg font-bold">{p.name}</p>
+                  <p className="truncate text-lg font-semibold">{p.name}</p>
                   <p className="truncate text-sm text-ink-soft">{p.email}</p>
                   <p className="truncate text-sm">{p.service}{groupName && <span className="text-ink-soft"> in {groupName}</span>}</p>
                 </div>
@@ -94,7 +94,7 @@ export default function PeopleList({ people, pausedGroups, onChange }: { people:
                     onClick={(e) => { if ((e.target as HTMLElement).closest("[data-item]")) e.currentTarget.open = false; }}
                     onKeyDown={(e) => { if (e.key === "Escape") { e.currentTarget.open = false; e.currentTarget.querySelector("summary")?.focus(); } }}>
                     <summary className="btn-icon cursor-pointer list-none [&::-webkit-details-marker]:hidden" aria-label={`More for ${p.name}`}><MoreVertical className="h-5 w-5" /></summary>
-                    <div className="fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 lg:absolute lg:inset-x-auto lg:bottom-auto lg:right-0 lg:top-12 lg:z-20 lg:w-52 rounded-xl bg-white p-1.5 shadow-[0_12px_32px_rgb(27_23_64/0.18)] ring-1 ring-line">
+                    <div className="fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 lg:absolute lg:inset-x-auto lg:bottom-auto lg:right-0 lg:top-12 lg:z-20 lg:w-52 rounded-lg bg-white p-1.5 shadow-[0_12px_32px_rgb(27_23_64/0.18)] ring-1 ring-line">
                       {([
                         ["Edit", () => setEditing(p), true],
                         ["History", () => setHistory(p), true],

@@ -46,7 +46,7 @@ export default function GroupModal({ group, onClose }: { group?: Group | null; o
 
   const close = () => onClose();
   return (
-    <Modal title={group ? "Edit group" : "New group"} description="Everyone in a group gets the same email, at the same rhythm." onClose={close}>
+    <Modal title={group ? "Edit group" : "New group"} description="Everyone in a group gets the same email, equally often." onClose={close}>
       {!templates ? (loadError ? <FormError message={loadError} /> : <MailLoader />) : templates.length === 0 ? (
         <div className="py-4 text-center">
           <p className="text-lg font-semibold">Write an email first</p>

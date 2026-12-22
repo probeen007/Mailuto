@@ -66,7 +66,7 @@ export default function BulkImport({ onClose, defaultGroupId = "" }: { onClose: 
   };
 
   const list = (items: Result["errors"]) => (
-    <ul className="max-h-48 space-y-1.5 overflow-y-auto rounded-xl bg-red-50 p-3 text-sm text-red-900">
+    <ul className="max-h-48 space-y-1.5 overflow-y-auto rounded-lg bg-red-50 p-3 text-sm text-red-900">
       {items.map((p) => <li key={p.row}><span className="font-semibold">Row {p.row}</span>{p.email && ` (${p.email})`}: {p.error}</li>)}
     </ul>
   );
@@ -74,7 +74,7 @@ export default function BulkImport({ onClose, defaultGroupId = "" }: { onClose: 
   if (result) {
     return (
       <Modal title="Import finished" onClose={() => onClose(true)}>
-        <p className="text-lg"><span className="font-bold">{result.success}</span> added{result.failed > 0 && <>, <span className="font-bold">{result.failed}</span> left out</>}.</p>
+        <p className="text-lg"><span className="font-semibold">{result.success}</span> added{result.failed > 0 && <>, <span className="font-semibold">{result.failed}</span> left out</>}.</p>
         {result.errors.length > 0 && <div className="mt-4">{list(result.errors)}</div>}
         <ModalActions><button className="btn-primary" onClick={() => onClose(true)}>Done</button></ModalActions>
       </Modal>
@@ -82,13 +82,13 @@ export default function BulkImport({ onClose, defaultGroupId = "" }: { onClose: 
   }
 
   return (
-    <Modal title="Import a list" description="Bring people in from Excel, Google Sheets or any CSV file." onClose={() => onClose()} size="lg">
+    <Modal title="Import a list" description="Upload a CSV file from Excel, Google Sheets or another app." onClose={() => onClose()} size="lg">
       <div className="space-y-6">
         <FormError message={error} />
-        <div className="rounded-[20px] bg-primary-50 p-4 sm:p-5">
+        <div className="rounded-xl bg-primary-50 p-4 sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-bold">Start from the sample sheet</h3>
+              <h3 className="font-semibold">Start from the sample sheet</h3>
               <p className="text-sm text-ink-soft">Open it, replace the examples, save it as CSV.</p>
             </div>
             <button type="button" onClick={download} className="btn-secondary shrink-0"><Download className="h-4 w-4" aria-hidden="true" /> Download sample</button>
@@ -114,14 +114,14 @@ export default function BulkImport({ onClose, defaultGroupId = "" }: { onClose: 
         {rows.length > 0 && (
           <div className="space-y-3">
             <p className="font-semibold">{good} ready to import{problems.length > 0 && `, ${problems.length} with a problem`}</p>
-            <div className="overflow-x-auto rounded-xl ring-1 ring-line">
+            <div className="overflow-x-auto rounded-lg ring-1 ring-line">
               <table className="w-full text-left text-sm">
                 <thead className="bg-paper"><tr>{["name", "email", "service", "nextSendDate", ...extra].map((h) => <th key={h} className="whitespace-nowrap px-3 py-2 font-semibold">{h}</th>)}</tr></thead>
                 <tbody>{rows.slice(0, 4).map((r, i) => <tr key={i} className="border-t border-line">{["name", "email", "service", "nextSendDate", ...extra].map((h) => <td key={h} className="whitespace-nowrap px-3 py-2">{r[h] || (h === "nextSendDate" && r.nextDate) || "-"}</td>)}</tr>)}</tbody>
               </table>
             </div>
             {rows.length > 4 && <p className="text-sm text-ink-soft">Showing the first 4 of {rows.length} rows.</p>}
-            {noDate > 0 && <p className="rounded-xl bg-accent-100 p-3 text-sm text-accent-900">{noDate} {noDate === 1 ? "row has" : "rows have"} no date, so nothing is sent until you add one.</p>}
+            {noDate > 0 && <p className="rounded-lg bg-accent-100 p-3 text-sm text-accent-900">{noDate} {noDate === 1 ? "row has" : "rows have"} no date, so nothing is sent until you add one.</p>}
             {problems.length > 0 && list(problems)}
           </div>
         )}

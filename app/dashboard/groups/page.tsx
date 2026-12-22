@@ -30,15 +30,15 @@ export default function GroupsPage() {
 
   return (
     <>
-      <PageHeader title="Groups" description="Each group shares one email and one rhythm.">{!!groups?.length && add}</PageHeader>
+      <PageHeader title="Groups" description="A group sets which email people get and how often.">{!!groups?.length && add}</PageHeader>
       {!groups ? (error ? <LoadError message={error} onRetry={reload} /> : <MailLoader />) : groups.length === 0 ? (
-        <EmptyState title="Make your first group" description="Put people together who should get the same reminder, such as everyone who pays rent monthly.">{add}</EmptyState>
+        <EmptyState title="Create your first group" description="Put everyone who gets the same email in one group, such as tenants who pay rent monthly.">{add}</EmptyState>
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">
           {groups.map((g) => (
             <li key={g._id} className="card flex flex-col">
               <div className="flex items-start justify-between gap-3">
-                <h2 className="min-w-0 break-words text-xl font-bold"><Link href={`/dashboard/groups/${g._id}`} className="hover:text-primary-700">{g.name}</Link></h2>
+                <h2 className="min-w-0 break-words text-xl font-semibold"><Link href={`/dashboard/groups/${g._id}`} className="hover:text-primary-700">{g.name}</Link></h2>
                 <span className={`chip shrink-0 text-sm ${g.isActive ? "bg-primary-100 text-primary-800" : "bg-line text-ink"}`}>{g.isActive ? "Sending" : "Paused"}</span>
               </div>
               <p className="mt-1">{repeatLabel(g)}, {g.subscriberCount ?? 0} {g.subscriberCount === 1 ? "person" : "people"}</p>

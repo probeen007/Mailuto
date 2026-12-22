@@ -37,7 +37,7 @@ export default function GroupPage() {
         <button className="btn-secondary" onClick={() => setModal("edit")}><Pencil className="h-4 w-4" aria-hidden="true" /> Edit</button>
         {group.subscribers.length > 0 && buttons}
       </PageHeader>
-      {!group.isActive && <p className="mb-5 rounded-xl bg-accent-100 p-4 font-medium text-accent-900">This group is paused, so nobody in it gets email. Edit the group to turn sending back on.</p>}
+      {!group.isActive && <p className="mb-5 rounded-lg bg-accent-100 p-4 font-medium text-accent-900">This group is paused, so nobody in it gets email. Edit the group to turn sending back on.</p>}
       {group.subscribers.length ? <PeopleList people={group.subscribers} pausedGroups={group.isActive ? undefined : new Set([group._id])} onChange={reload} /> : (
         <EmptyState title="This group is empty" description="Add the people who should get this email.">{buttons}</EmptyState>
       )}

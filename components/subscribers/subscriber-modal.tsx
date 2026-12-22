@@ -64,7 +64,7 @@ export default function SubscriberModal({ subscriber, onClose, defaultGroupId = 
           <Field label="Due date (optional)" hint="The date shown in the email."><input type="date" className="input" value={form.nextDate} onChange={set("nextDate")} /></Field>
         </div>
         {group && first && (
-          <p className="rounded-xl bg-primary-50 p-3 text-sm">
+          <p className="rounded-lg bg-primary-50 p-3 text-sm">
             <span className="font-semibold">Next emails: </span>{upcoming(first, group, 3).map(shortDay).join("; ")}
           </p>
         )}

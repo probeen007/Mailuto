@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Upload } from "lucide-react";
+import { Plus, Upload, Search } from "lucide-react";
 import PageHeader from "@/components/ui/page-header";
 import EmptyState from "@/components/ui/empty-state";
 import LoadError from "@/components/ui/load-error";
@@ -39,8 +39,8 @@ export default function SubscribersPage() {
   return (
     <>
       <PageHeader title="Subscribers" description="The people who get your reminders.">{!!people?.length && buttons}</PageHeader>
-      {!people ? (error ? <LoadError message={error} onRetry={reload} /> : <MailLoader label="Finding your people" />) : people.length === 0 ? (
-        <EmptyState title="Nobody here yet" description="Add one person, or import a whole list from Excel or Google Sheets.">{buttons}</EmptyState>
+      {!people ? (error ? <LoadError message={error} onRetry={reload} /> : <MailLoader />) : people.length === 0 ? (
+        <EmptyState title="No subscribers yet" description="Add one person, or import a list from Excel or Google Sheets.">{buttons}</EmptyState>
       ) : (
         <>
           <div className="mb-5 flex flex-col gap-3 md:flex-row">
@@ -50,7 +50,7 @@ export default function SubscribersPage() {
             </div>
           </div>
           {shown.length ? <PeopleList people={shown} pausedGroups={paused} onChange={reload} /> : (
-            <EmptyState pose="sleep" title={filter === "problem" && !query ? "Nothing needs you" : "No matches"} description={filter === "problem" && !query ? "Every reminder is on track." : "Try another word or filter."} />
+            <EmptyState icon={Search} title={filter === "problem" && !query ? "No problems to fix" : "No matches"} description={filter === "problem" && !query ? "Every active reminder has a group and a send date." : "Try another word or filter."} />
           )}
         </>
       )}

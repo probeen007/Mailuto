@@ -29,7 +29,7 @@ export default function TestPage() {
 
   return (
     <>
-      <PageHeader title="Send to everyone now" description="Emails every active subscriber straight away." />
+      <PageHeader title="Send to everyone now" description="Emails up to 50 active subscribers now." />
       <div className="card max-w-2xl">
         <p>These are <strong>real emails to real people</strong>, up to 50 at a time. Their next dates don&apos;t change, so they still get their normal reminder too.</p>
         <p className="mt-2 text-ink-soft">To only check how an email looks, open the template and choose &quot;Send a test to me&quot;.</p>

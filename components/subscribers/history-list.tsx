@@ -34,7 +34,7 @@ export default function HistoryList({ entries, showName = true }: { entries: Log
         const { label, Icon, color } = LOOK[e.status];
         const isOpen = open === e._id;
         return (
-          <li key={e._id} className="rounded-xl bg-white p-4 ring-1 ring-line">
+          <li key={e._id} className="rounded-lg bg-white p-4 ring-1 ring-line">
             <div className="flex items-start gap-3">
               <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${color}`} aria-hidden="true" />
               <div className="min-w-0 flex-1">

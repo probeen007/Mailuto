@@ -72,7 +72,7 @@ export default function BlockEditor({ blocks, names, onChange }: { blocks: Email
           const { label, Icon } = KINDS[type];
           return (
             <button key={type} type="button" draggable onDragStart={(e) => e.dataTransfer.setData(DRAG, type)} onClick={() => add(type)} aria-label={`Add ${label}`}
-              className="flex min-h-[64px] cursor-grab flex-col items-center justify-center gap-1 rounded-xl bg-primary-100 text-sm font-semibold transition-colors hover:bg-primary-200 active:cursor-grabbing">
+              className="flex min-h-[64px] cursor-grab flex-col items-center justify-center gap-1 rounded-lg bg-primary-100 text-sm font-semibold transition-colors hover:bg-primary-200 active:cursor-grabbing">
               <Icon className="h-5 w-5 text-primary-700" aria-hidden="true" />{label}
             </button>
           );
@@ -81,7 +81,7 @@ export default function BlockEditor({ blocks, names, onChange }: { blocks: Email
 
       <div onDragOver={(e) => { if (e.dataTransfer.types.includes(DRAG)) { e.preventDefault(); setOver(true); } }}
         onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver(false); }} onDrop={drop}
-        className={`mt-3 rounded-[20px] border-2 border-dashed p-2 transition-colors ${over ? "border-primary-600 bg-primary-50" : "border-primary-300"}`}>
+        className={`mt-3 rounded-xl border-2 border-dashed p-2 transition-colors ${over ? "border-primary-600 bg-primary-50" : "border-primary-300"}`}>
         {blocks.length > 0 && (
           <Reorder.Group as="ul" axis="y" values={blocks.map((b) => b.id)} onReorder={(ids: string[]) => commit(ids.map((id) => blocks.find((b) => b.id === id)!))} className="space-y-2">
             {blocks.map((block, i) => (
@@ -105,7 +105,7 @@ function Row({ block, names, isOpen, isFirst, isLast, onToggle, onMove, onRemove
   const { label, Icon } = KINDS[block.type];
   return (
     <Reorder.Item as="li" value={block.id} data-block dragListener={false} dragControls={controls}
-      className={`relative rounded-xl bg-white ring-1 ${isOpen ? "ring-2 ring-primary-600" : "ring-line"}`}>
+      className={`relative rounded-lg bg-white ring-1 ${isOpen ? "ring-2 ring-primary-600" : "ring-line"}`}>
       <div className="flex items-center pr-1">
         {/* Dragging has a keyboard twin: the Move buttons inside the open block */}
         <span onMouseDown={(e) => e.preventDefault()} onPointerDown={(e) => controls.start(e)} title="Drag to move" className="grid h-12 w-10 shrink-0 select-none cursor-grab touch-none place-items-center text-ink-soft active:cursor-grabbing"><GripVertical className="h-5 w-5" aria-hidden="true" /></span>

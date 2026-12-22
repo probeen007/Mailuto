@@ -7,10 +7,10 @@ import { Field } from "@/components/ui/field";
 import { INTERVALS } from "@/lib/intervals";
 import { longDate, parseDay, upcoming } from "@/lib/schedule";
 
-/** Re-inks a value on the letter each time it changes. */
+/** Highlights a value in the email each time it changes. */
 function Printed({ children }: { children: string }) {
   return (
-    <motion.span key={children} initial={{ backgroundColor: "#ffc02e", y: -6 }} animate={{ backgroundColor: "#ffedbd", y: 0 }}
+    <motion.span key={children} initial={{ backgroundColor: "#b7abff" }} animate={{ backgroundColor: "#e9e5ff" }}
       transition={{ duration: 0.5 }} className="inline-block max-w-full break-words rounded-md px-1.5 font-semibold text-ink">
       {children}
     </motion.span>
@@ -32,8 +32,8 @@ export default function TryIt() {
   return (
     <MotionConfig reducedMotion="user">
       <section id="try-it" className="mx-auto max-w-7xl px-4 py-14 md:py-20">
-        <h2 className="text-4xl font-extrabold tracking-tight md:text-5xl">Try it on yourself</h2>
-        <p className="mt-3 max-w-[55ch] text-lg text-ink-soft">Change the details and watch the letter reprint. Nothing is sent.</p>
+        <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Try it with your own details</h2>
+        <p className="mt-3 max-w-[55ch] text-lg text-ink-soft">The email updates as you type. Nothing is sent.</p>
 
         <div className="mt-7 grid gap-4 lg:grid-cols-[2fr_3fr]">
           <div className="card space-y-5">
@@ -50,8 +50,8 @@ export default function TryIt() {
             </fieldset>
           </div>
 
-          <div className="flex flex-col justify-between gap-8 rounded-[20px] bg-primary-100 p-5 sm:p-8">
-            <div className="mx-auto w-full max-w-lg -rotate-1 rounded-xl border-[3px] border-ink bg-white p-6 text-lg leading-loose sm:p-8">
+          <div className="flex flex-col justify-center gap-8 rounded-xl bg-primary-100 p-5 sm:p-8">
+            <div className="mx-auto w-full max-w-lg rounded-xl bg-white ring-1 ring-line p-6 text-lg leading-loose sm:p-8">
               <p>Hi <Printed>{name.trim() || "there"}</Printed>,</p>
               <p>
                 Your <Printed>{service.trim() || "service"}</Printed> is due on{" "}
@@ -61,15 +61,12 @@ export default function TryIt() {
             </div>
 
             <div>
-              <p className="mb-3 font-semibold">Then it goes out on these days</p>
-              <ol className="grid min-h-[100px] grid-cols-2 gap-3 sm:grid-cols-4">
+              <p className="mb-3 font-semibold">Send dates</p>
+              <ol className="grid min-h-[68px] grid-cols-2 gap-3 sm:grid-cols-4">
                 {dates.map((d, i) => (
-                  <motion.li key={d.toISOString()} initial={{ y: 16, scale: 0.94 }} animate={{ y: 0, scale: 1 }}
-                    transition={{ type: "spring", stiffness: 220, damping: 16, delay: i * 0.07 }} className="rounded-xl bg-white p-3 text-center">
-                    <svg viewBox="0 0 48 34" className="mx-auto mb-1.5 w-10" fill="#fff" stroke="#1b1740" strokeWidth="3" strokeLinejoin="round" aria-hidden="true">
-                      <rect x="3" y="3" width="42" height="28" rx="5" /><path d="M5 6l19 14L43 6" fill="#ffc02e" />
-                    </svg>
-                    <span className="block font-display font-bold leading-tight">{d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}</span>
+                  <motion.li key={d.toISOString()} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                    transition={{ duration: 0.3, delay: i * 0.05 }} className="rounded-lg bg-white p-3 text-center">
+                    <span className="block font-semibold leading-tight">{d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}</span>
                     <span className="text-sm text-ink-soft">{d.getUTCFullYear()}</span>
                   </motion.li>
                 ))}

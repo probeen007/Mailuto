@@ -118,7 +118,7 @@ export default function TemplateModal({ kind, template, onClose }: { kind: Templ
               </Field>
             )}
             {unknown.length > 0 && (
-              <p role="status" className="rounded-xl bg-accent-100 p-3 text-sm text-accent-900">
+              <p role="status" className="rounded-lg bg-accent-100 p-3 text-sm text-accent-900">
                 Nobody on your list has a value for {unknown.map((u) => `"${u}"`).join(", ")}, so it would show up as typed.
               </p>
             )}
@@ -126,9 +126,9 @@ export default function TemplateModal({ kind, template, onClose }: { kind: Templ
 
           <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
             <p className="label">Preview with example details</p>
-            <div className="rounded-[20px] bg-primary-100 p-3 sm:p-4">
+            <div className="rounded-xl bg-primary-100 p-3 sm:p-4">
               <p className="mb-3 break-words px-1 font-semibold">{replaceTemplateVariables(form.subject, sample) || "Your subject shows here"}</p>
-              {html ? <EmailFrame html={html} /> : <p className="rounded-xl bg-white px-4 py-14 text-center text-ink-soft">Your email shows here as you build it.</p>}
+              {html ? <EmailFrame html={html} /> : <p className="rounded-lg bg-white px-4 py-14 text-center text-ink-soft">Your email shows here as you build it.</p>}
             </div>
             <button type="button" onClick={sendTest} disabled={!!busy || !form.subject || !html} className="btn-secondary mt-4 w-full sm:w-auto">
               <Send className="h-4 w-4" aria-hidden="true" /> {busy === "test" ? "Sending…" : "Send a test to me"}

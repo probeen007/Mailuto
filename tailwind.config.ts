@@ -8,15 +8,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: { DEFAULT: "#1b1740", soft: "#57527a" },
-        paper: "#f6f5fc",
-        line: "#dfdbf0",
+        ink: { DEFAULT: "#1a1a24", soft: "#575766" },
+        paper: "#f7f7f9",
+        line: "#e2e2e9",
         // Brand violet, taken from the logo
         primary: {
           50: "#f3f1ff", 100: "#e9e5ff", 200: "#d5ceff", 300: "#b7abff", 400: "#937eff",
           500: "#7455fa", 600: "#5b36ee", 700: "#4b28ce", 800: "#3e23a7", 900: "#2a1a6e",
         },
-        // Marigold: illustration colour and small highlights, never for buttons
+        // Amber: warnings only
         accent: {
           50: "#fff8e6", 100: "#ffedbd", 200: "#ffdf85", 300: "#ffd052", 400: "#ffc02e",
           500: "#f5a800", 600: "#a86400", 700: "#8a5200", 800: "#6b4000", 900: "#4d2e00",
@@ -24,7 +24,6 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-body)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
       },
       animation: {
         "fade-in": "fadeIn 0.25s ease-out",

@@ -2,104 +2,89 @@
 
 import { useState } from "react";
 import { motion, MotionConfig } from "framer-motion";
+import { dayAt, INK, Month, PEOPLE, SOFT, TINT, VIOLET } from "@/components/art/scene";
 
-const INK = "#1b1740";
-const PEOPLE = ["Asha", "Bikram", "Mei"];
 const STEPS = [
-  { title: "Drag your email together", text: "Drop in text, pictures and buttons. Add a name or due date with one tap, and it changes for each person." },
-  { title: "Put people in a group", text: "A group shares one email and one rhythm, such as every 30 days. Add people one by one or import a CSV file." },
-  { title: "Let the days go by", text: "Everyone has their own send date, so Asha can be due on the 4th and Mei on the 19th. Nothing for you to remember." },
-  { title: "Each letter leaves on its day", text: "Mailuto fills in the details, sends the email and sets the next date. Then the wait starts again." },
+  { title: "Write the email", text: "Drag in text, pictures and buttons. Add a name or due date with one tap, and Mailuto fills it in for each person." },
+  { title: "Add people to a group", text: "The group sets which email they get and how often. Add people one at a time or import a CSV file." },
+  { title: "Set each person's date", text: "Asha can be due on the 4th and Mei on the 22nd. Both get the same email." },
+  { title: "Mailuto sends it", text: "The email goes out on the date, and Mailuto sets the next one. The history keeps a copy." },
 ];
 
-const spring = { type: "spring", stiffness: 90, damping: 17 } as const;
+const ease = { duration: 0.5, ease: [0.16, 1, 0.3, 1] } as const;
 const show = (on: boolean) => ({ opacity: on ? 1 : 0 });
-
 const dropIn = (i: number) => ({
-  initial: { y: -90, opacity: 0 }, whileInView: { y: 0, opacity: 1 }, viewport: { once: true }, transition: { ...spring, delay: 0.25 + i * 0.35 },
+  initial: { y: -24, opacity: 0 }, whileInView: { y: 0, opacity: 1 }, viewport: { once: true }, transition: { ...ease, delay: 0.2 + i * 0.25 },
 });
 
-function Chip({ x, y, w, label }: { x: number; y: number; w: number; label: string }) {
+function Token({ x, y, w, label }: { x: number; y: number; w: number; label: string }) {
   return (
     <>
-      <rect x={x} y={y} width={w} height="31" rx="9" fill="#ffedbd" strokeWidth="3" />
-      <text x={x + w / 2} y={y + 22} textAnchor="middle" fontSize="17" fill="#6b4000" stroke="none">{label}</text>
+      <rect x={x} y={y} width={w} height="28" rx="6" fill={TINT} />
+      <text x={x + w / 2} y={y + 19} textAnchor="middle" fontSize="15" fill="#3e23a7">{label}</text>
     </>
   );
 }
 
-/** The same props carried through four scenes: letter, group tray, 30-day dial, delivery. */
+/** The email, the group, the calendar, then the sent list. People stay on screen from the second step on. */
 function Stage({ step }: { step: number }) {
-  const letter = [
-    { x: 0, y: 0, scale: 1, opacity: 1 },
-    { x: 0, y: -148, scale: 0.42, opacity: 1 },
-    { x: 0, y: -8, scale: 0.36, opacity: 1 },
-    { x: 0, y: -8, scale: 0.36, opacity: 0 },
-  ][step];
-
   return (
-    <svg viewBox="0 0 560 520" fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"
-      className="art stage mx-auto h-full w-full max-w-[600px]" aria-hidden="true">
-      <circle cx="280" cy="262" r="232" fill="#e9e5ff" stroke="none" />
-
-      <motion.g initial={false} animate={{ ...show(step >= 2), scale: step >= 2 ? 1 : 0.8 }} transition={spring}>
-        <circle cx="280" cy="262" r="176" fill="#fff" />
-        {Array.from({ length: 30 }, (_, i) => {
-          const a = (i / 30) * Math.PI * 2 - Math.PI / 2;
-          const p = (r: number) => `${(280 + Math.cos(a) * r).toFixed(1)} ${(262 + Math.sin(a) * r).toFixed(1)}`;
-          return <path key={i} d={`M${p(i % 5 ? 160 : 152)}L${p(168)}`} stroke={i % 5 ? "#b7abff" : INK} />;
-        })}
-        <motion.path d="M280 126a136 136 0 1 1-.1 0" stroke="#ffc02e" strokeWidth="16" initial={false}
-          animate={{ pathLength: step >= 3 ? 1 : step === 2 ? 0.8 : 0.01 }} transition={{ duration: step === 2 ? 2.4 : 0.7, ease: "easeInOut" }} />
-      </motion.g>
-
-      <motion.g initial={false} animate={letter} transition={spring}>
-        <rect x="146" y="96" width="268" height="332" rx="16" fill="#fff" />
+    <svg viewBox="0 0 560 520" fill="none" className="art mx-auto h-full w-full max-w-[600px]" aria-hidden="true">
+      <motion.g initial={false} animate={{ opacity: step < 2 ? 1 : 0, scale: step ? 0.62 : 1, y: step ? -122 : 0 }} transition={ease}>
+        <rect x="130" y="60" width="300" height="396" rx="12" className="sheet" />
         <motion.g {...dropIn(0)}>
-          <rect x="166" y="116" width="228" height="88" rx="10" fill="#ffc02e" />
-          <path d="M172 200l58-50 38 32 28-18 60 36z" fill="#f5a800" />
+          <rect x="154" y="84" width="252" height="108" rx="8" fill={TINT} />
+          <path d="M166 180l62-54 40 32 32-20 74 42" stroke="#937eff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
         </motion.g>
-        <motion.g {...dropIn(1)}>
-          <text x="172" y="246" fontSize="21" fill={INK} stroke="none">Hi</text>
-          <Chip x={204} y={225} w={76} label="Name" />
-          <path d="M174 274h210M174 306h58" stroke="#d5ceff" strokeWidth="9" />
-          <Chip x={248} y={290} w={106} label="Due date" />
+        <motion.g {...dropIn(1)} fill={INK} fontSize="18">
+          <text x="154" y="238">Hi</text>
+          <Token x={178} y={219} w={64} label="Name" />
+          <text x="154" y="278">Your payment is due</text>
+          <text x="154" y="312">on</text>
+          <Token x={182} y={293} w={86} label="Due date" />
         </motion.g>
         <motion.g {...dropIn(2)}>
-          <rect x="206" y="350" width="148" height="48" rx="12" fill="#7455fa" />
-          <text x="280" y="381" textAnchor="middle" fontSize="19" fill="#fff" stroke="none">Pay now</text>
-          <motion.path d="M336 380v38l10-9 8 17 9-4-8-17 14-1z" fill="#fff" initial={false} animate={show(step === 0)} />
+          <rect x="154" y="350" width="130" height="46" rx="8" fill={VIOLET} />
+          <text x="219" y="379" textAnchor="middle" fontSize="17" fill="#fff">Pay now</text>
+          <motion.path d="M262 380v30l8-7 6 14 8-4-6-13h11z" fill={INK} stroke="#fff" strokeWidth="1.5" initial={false} animate={show(step === 0)} />
         </motion.g>
       </motion.g>
 
-      <motion.g initial={false} animate={{ ...show(step === 1), y: step === 1 ? 0 : 60 }} transition={spring}>
-        <path d="M112 262h336l22 168q2 18-16 18H106q-18 0-16-18z" fill="#7455fa" />
-        <rect x="178" y="398" width="204" height="34" rx="17" fill="#fff" />
-        <text x="280" y="421" textAnchor="middle" fontSize="16" fill={INK} stroke="none">every 30 days</text>
+      <motion.g initial={false} animate={show(step >= 2)} transition={ease}>
+        <g transform="translate(102 24)">
+          <Month>
+            {PEOPLE.map(({ day }, i) => {
+              const { x, y } = dayAt(day);
+              return (
+                <g key={day}>
+                  <rect x={x - 17} y={y - 15} width="34" height="30" rx="8" fill={TINT} />
+                  <text x={x} y={y + 5} fontSize="14" textAnchor="middle" fill={INK}>{day}</text>
+                  <motion.g initial={false} animate={show(step === 3)} transition={{ ...ease, delay: step === 3 ? i * 0.35 : 0 }}>
+                    <rect x={x - 17} y={y - 15} width="34" height="30" rx="8" fill={VIOLET} />
+                    <text x={x} y={y + 5} fontSize="14" textAnchor="middle" fill="#fff">{day}</text>
+                  </motion.g>
+                </g>
+              );
+            })}
+          </Month>
+        </g>
       </motion.g>
 
-      {PEOPLE.map((name, i) => {
-        const side = i - 1;
-        const pose = [
-          { x: 0, y: 200, scale: 1, opacity: 0 },
-          { x: side * 106, y: 0, scale: 1, opacity: 1 },
-          { x: side * 20, y: 30, scale: 0.6, opacity: 0 },
-          { x: side * 180, y: side ? -150 : -210, scale: 1.12, opacity: 1 },
-        ][step];
-        return (
-          <motion.g key={name} initial={false} animate={pose} transition={{ ...spring, delay: step % 2 ? i * 0.13 : 0 }}>
-            <rect x="232" y="286" width="96" height="92" rx="12" fill="#fff" />
-            <motion.path d="M236 292q44-5 88 0l-37 27q-7 5-14 0z" fill="#b7abff" initial={false} animate={show(step === 3)} />
-            <motion.circle cx="280" cy="314" r="14" fill="#ffc02e" initial={false} animate={show(step !== 3)} />
-            <text x="280" y="359" textAnchor="middle" fontSize="17" fill={INK} stroke="none">{name}</text>
-          </motion.g>
-        );
-      })}
-
-      <motion.g initial={false} animate={show(step === 3)} transition={{ delay: step === 3 ? 0.4 : 0 }} fill={INK} stroke="none">
-        <text x="280" y="292" fontSize="42" textAnchor="middle">Day 30</text>
-        <text x="280" y="324" fontSize="16" textAnchor="middle">next: 30 days on</text>
-      </motion.g>
+      {PEOPLE.map((p, i) => (
+        <motion.g key={p.name} initial={false} animate={{ ...show(step > 0), y: step ? 0 : 24 }} transition={{ ...ease, delay: step === 1 ? i * 0.1 : 0 }}>
+          <g transform={`translate(102 ${310 + i * 68})`}>
+            <rect width="356" height="58" rx="10" className="sheet" />
+            <text x="20" y="25" fontSize="16" fill={INK} style={{ fontWeight: 600 }}>{p.name}</text>
+            <text x="20" y="45" fontSize="13" fill={SOFT}>{p.service}</text>
+            <motion.text x="336" y="35" fontSize="14" textAnchor="end" fill={SOFT} initial={false} animate={show(step === 1)}>Every 30 days</motion.text>
+            <motion.text x="336" y="35" fontSize="14" textAnchor="end" fill={INK} initial={false} animate={show(step === 2)}>Due {p.day} January</motion.text>
+            <motion.g initial={false} animate={show(step === 3)} transition={{ ...ease, delay: step === 3 ? i * 0.35 : 0 }} fontSize="14">
+              <text x="336" y="25" textAnchor="end" fill="#15803d">Sent {p.day} January</text>
+              <text x="336" y="45" textAnchor="end" fontSize="13" fill={SOFT}>Next: {p.next}</text>
+            </motion.g>
+          </g>
+        </motion.g>
+      ))}
     </svg>
   );
 }
@@ -109,18 +94,18 @@ const TRAVEL = 38;
 
 export default function Story() {
   const [step, setStep] = useState(0);
-  const heading = "Follow one reminder from draft to inbox";
+  const heading = "How it works";
   return (
     <MotionConfig reducedMotion="user">
       <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-16 px-4 pt-12 md:pt-14">
         {/* Phones and tablets: the drawing sticks while the steps pass under it */}
         <div className="lg:hidden">
-          <h2 className="max-w-2xl text-4xl font-extrabold tracking-tight md:text-5xl">{heading}</h2>
+          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">{heading}</h2>
           <div className="sticky top-16 z-10 -mx-4 mt-2 h-[42vh] bg-paper px-4 py-2"><Stage step={step} /></div>
           <ol>
             {STEPS.map((s, i) => (
               <motion.li key={s.title} onViewportEnter={() => setStep(i)} viewport={{ margin: "-55% 0px -40% 0px" }} className="flex min-h-[38vh] flex-col justify-center">
-                <h3 className={`text-2xl font-bold transition-colors duration-300 ${step === i ? "text-primary-700" : "text-ink"}`}>{s.title}</h3>
+                <h3 className={`text-2xl font-semibold transition-colors duration-300 ${step === i ? "text-primary-700" : "text-ink"}`}>{s.title}</h3>
                 <p className="mt-2 max-w-[52ch] text-lg leading-relaxed text-ink-soft">{s.text}</p>
               </motion.li>
             ))}
@@ -128,20 +113,20 @@ export default function Story() {
         </div>
 
         {/* Desktop: one panel with every step in view. Scrolling, or a click, plays them */}
-        <div className="relative hidden lg:block" style={{ height: `calc(min(100dvh - 6rem, 700px) + ${TRAVEL * STEPS.length}vh)` }}>
+        <div className="relative hidden lg:block" style={{ height: `calc(min(100dvh - 6rem, 600px) + ${TRAVEL * STEPS.length}vh)` }}>
           {STEPS.map((s, i) => (
             <motion.div key={s.title} id={`step-${i}`} aria-hidden="true" onViewportEnter={() => setStep(i)} viewport={{ margin: "-50% 0px -50% 0px" }} className="pointer-events-none absolute inset-x-0"
               style={{ top: i ? `calc(50vh + ${(i - 0.5) * TRAVEL}vh)` : 0, height: i === 0 ? `calc(50vh + ${TRAVEL / 2}vh)` : i === STEPS.length - 1 ? undefined : `${TRAVEL}vh`, bottom: i === STEPS.length - 1 ? 0 : undefined }} />
           ))}
-          <div className="sticky top-20 grid h-[min(calc(100dvh-6rem),700px)] grid-cols-2 items-center gap-10 overflow-hidden rounded-[20px] bg-white p-10 ring-1 ring-line">
+          <div className="sticky top-20 grid h-[min(calc(100dvh-6rem),600px)] grid-cols-2 items-center gap-10 overflow-hidden rounded-xl bg-white px-10 py-6 ring-1 ring-line">
             <div>
-              <h2 className="text-4xl font-extrabold tracking-tight xl:text-5xl">{heading}</h2>
+              <h2 className="text-3xl font-semibold tracking-tight xl:text-4xl">{heading}</h2>
               <ol className="mt-6 space-y-1.5">
                 {STEPS.map((s, i) => (
                   <li key={s.title}>
                     <button type="button" aria-current={step === i ? "step" : undefined} onClick={() => document.getElementById(`step-${i}`)?.scrollIntoView({ block: "center" })}
-                      className="w-full rounded-xl px-4 py-2.5 text-left transition-colors duration-300 hover:bg-primary-50 aria-[current]:bg-primary-100">
-                      <span className={`block font-display text-xl font-bold transition-colors duration-300 ${step === i ? "text-primary-700" : ""}`}>{s.title}</span>
+                      className="w-full rounded-lg px-4 py-2.5 text-left transition-colors duration-300 hover:bg-primary-50 aria-[current]:bg-primary-100">
+                      <span className={`block text-xl font-semibold transition-colors duration-300 ${step === i ? "text-primary-700" : ""}`}>{s.title}</span>
                       <span className="mt-0.5 block leading-snug text-ink-soft">{s.text}</span>
                     </button>
                   </li>
