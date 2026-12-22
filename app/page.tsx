@@ -1,108 +1,85 @@
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, Calendar, Users, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import SignInButton from "@/components/auth/sign-in-button";
+import Logo from "@/components/art/logo";
+import Machine from "@/components/art/machine";
+import Uto from "@/components/art/uto";
+import { BlocksArt, CsvArt, HtmlArt, TextArt } from "@/components/art/kinds";
+import Story from "@/components/landing/story";
+import TryIt from "@/components/landing/try-it";
+import Control from "@/components/landing/control";
 
-export const dynamic = 'force-dynamic';
+const KINDS = [
+  { title: "Build with blocks", text: "Stack text, pictures and buttons, and see the email take shape beside them.", Art: BlocksArt, box: "md:col-span-3 bg-accent-100" },
+  { title: "Just type", text: "A plain note is often all a reminder needs.", Art: TextArt, box: "md:col-span-2 bg-white ring-1 ring-line" },
+  { title: "Paste HTML", text: "Already have a design? Bring the code and add your placeholders.", Art: HtmlArt, box: "md:col-span-2 bg-white ring-1 ring-line" },
+  { title: "Import your list", text: "Upload a CSV file. Extra columns become placeholders you can use in the email.", Art: CsvArt, box: "md:col-span-3 bg-primary-100" },
+];
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Navbar */}
-      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center h-16 md:h-20">
-            <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-              <Image src="/logo.png" alt="Mailuto" width={160} height={160} className="w-28 h-auto md:w-40 md:h-auto" />
-            </Link>
-            <SignInButton className="btn btn-primary text-sm md:text-base px-4 md:px-6 py-2">
-              <span className="hidden sm:inline">Sign in with Google</span>
-              <span className="sm:hidden">Sign in</span>
-            </SignInButton>
+    <>
+      <header className="sticky top-0 z-50 border-b border-line bg-paper">
+        <nav aria-label="Main" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4">
+          <Link href="/" aria-label="Mailuto home"><Logo /></Link>
+          <div className="flex items-center gap-1 sm:gap-3">
+            <a href="#how-it-works" className="hidden px-3 py-2 font-semibold hover:text-primary-700 md:block">How it works</a>
+            <a href="#try-it" className="hidden px-3 py-2 font-semibold hover:text-primary-700 md:block">Try it</a>
+            <SignInButton className="btn-secondary">Sign in</SignInButton>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
-      {/* Hero Section */}
-      <div className="flex-1 container mx-auto px-4 py-12 md:py-16">
-
-        <div className="text-center max-w-4xl mx-auto animate-fade-in">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 md:mb-6 leading-tight">
-            Automate Your Email
-            <span className="block bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
-              Reminders Effortlessly
-            </span>
-          </h2>
-          <p className="text-base sm:text-lg md:text-xl text-gray-600 mb-8 md:mb-10 max-w-2xl mx-auto px-4">
-            Schedule personalized email reminders for your subscribers using smart templates. 
-            Perfect for subscription renewals, payment reminders, and recurring notifications.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center px-4">
-            <SignInButton className="btn btn-primary text-base md:text-lg px-6 md:px-8 py-3">
-              Get Started Free
-              <ArrowRight className="inline ml-2 w-4 h-4 md:w-5 md:h-5" />
-            </SignInButton>
-          </div>
-        </div>
-
-        {/* Features */}
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 mt-16 md:mt-24 max-w-5xl mx-auto">
-          <div className="card animate-slide-up" style={{ animationDelay: '0.1s' }}>
-            <Users className="w-10 h-10 md:w-12 md:h-12 text-primary-500 mb-3 md:mb-4" />
-            <h3 className="text-lg md:text-xl font-semibold mb-2 md:mb-3">Manage Subscribers</h3>
-            <p className="text-sm md:text-base text-gray-600">
-              Add and organize your subscribers with custom service details. 
-              Keep track of who needs reminders and when.
+      <main className="overflow-x-clip">
+        <section className="mx-auto grid max-w-7xl items-center gap-6 px-4 pb-8 pt-10 md:min-h-[calc(100dvh-4rem)] md:grid-cols-[5fr_7fr] md:py-8">
+          <div className="animate-slide-up">
+            <h1 className="text-5xl font-extrabold leading-[1.02] tracking-tight lg:text-6xl">Reminders that send themselves</h1>
+            <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-ink-soft md:text-xl">
+              Write one email and add your people. Mailuto fills in names and dates, then sends it on the day.
             </p>
-          </div>
-
-          <div className="card animate-slide-up" style={{ animationDelay: '0.2s' }}>
-            <Mail className="w-10 h-10 md:w-12 md:h-12 text-primary-500 mb-3 md:mb-4" />
-            <h3 className="text-lg md:text-xl font-semibold mb-2 md:mb-3">Smart Templates</h3>
-            <p className="text-sm md:text-base text-gray-600">
-              Create reusable email templates with dynamic variables. 
-              Personalize every message automatically.
-            </p>
-          </div>
-
-          <div className="card animate-slide-up sm:col-span-2 md:col-span-1" style={{ animationDelay: '0.3s' }}>
-            <Calendar className="w-10 h-10 md:w-12 md:h-12 text-primary-500 mb-3 md:mb-4" />
-            <h3 className="text-lg md:text-xl font-semibold mb-2 md:mb-3">Flexible Scheduling</h3>
-            <p className="text-sm md:text-base text-gray-600">
-              Set up monthly or custom interval schedules. 
-              Your emails send automatically at the right time.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Footer */}
-      <footer className="mt-auto border-t border-gray-200 bg-white">
-        <div className="container mx-auto px-4 py-8 md:py-12">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="flex items-center gap-2">
-              <Image src="/logo.png" alt="Mailuto" width={160} height={160} className="w-28 h-auto md:w-36 md:h-auto" />
-            </div>
-            
-            <div className="flex flex-wrap justify-center gap-6 md:gap-8 text-sm">
-              <SignInButton className="text-gray-600 hover:text-primary-600 transition-colors">
-                Sign In
-              </SignInButton>
-              <Link href="mailto:support@mailuto.com" className="text-gray-600 hover:text-primary-600 transition-colors">
-                Support
-              </Link>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-primary-600 transition-colors">
-                GitHub
-              </a>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <SignInButton className="btn-primary px-6 text-lg">Sign in with Google <ArrowRight className="h-5 w-5" aria-hidden="true" /></SignInButton>
+              <a href="#try-it" className="btn-secondary px-6 text-lg">Try it first</a>
             </div>
           </div>
-          
-          <div className="mt-8 pt-6 border-t border-gray-100 text-center">
-            <p className="text-xs md:text-sm text-gray-500">
-              © {new Date().getFullYear()} Mailuto          </p>
+          <Machine className="w-full" />
+        </section>
+
+        <Story />
+        <TryIt />
+        <Control />
+
+        <section className="mx-auto max-w-7xl px-4">
+          <h2 className="text-4xl font-extrabold tracking-tight md:text-5xl">Bring what you have</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-5">
+            {KINDS.map(({ title, text, Art, box }) => (
+              <article key={title} className={`reveal flex flex-col rounded-[20px] p-6 ${box}`}>
+                <Art className="mb-5 h-44 w-full" />
+                <h3 className="text-2xl font-bold">{title}</h3>
+                <p className="mt-1.5 max-w-[46ch] text-ink-soft">{text}</p>
+              </article>
+            ))}
           </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 py-20 md:py-28">
+          <div className="reveal grid items-center gap-6 rounded-[20px] bg-primary-200 p-8 md:grid-cols-[3fr_2fr] md:p-14">
+            <div>
+              <h2 className="max-w-[16ch] text-4xl font-extrabold tracking-tight md:text-5xl">Hand over the next reminder</h2>
+              <SignInButton className="btn-primary mt-7 px-6 text-lg">Sign in with Google <ArrowRight className="h-5 w-5" aria-hidden="true" /></SignInButton>
+            </div>
+            <Uto pose="run" className="mx-auto w-full max-w-[300px]" />
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-ink-soft">
+          <Logo className="text-xl" />
+          <a href="mailto:support@mailuto.com" className="py-2 font-semibold hover:text-primary-700">Support</a>
+          <p className="text-sm">© {new Date().getFullYear()} Mailuto</p>
         </div>
       </footer>
-    </div>
+    </>
   );
 }

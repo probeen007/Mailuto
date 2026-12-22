@@ -1,191 +1,95 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { X } from "lucide-react";
+import { useState } from "react";
+import Link from "next/link";
+import Modal, { ModalActions } from "@/components/ui/modal";
+import MailLoader from "@/components/ui/mail-loader";
+import { Field, FormError } from "@/components/ui/field";
+import { api, messageOf, useApi } from "@/lib/use-api";
+import { INTERVALS, sameRepeat } from "@/lib/intervals";
+import type { Repeat } from "@/lib/schedule";
+import type { EmailTemplate } from "@/lib/render-template";
 
-interface GroupModalProps {
-  group?: {
-    _id: string;
-    name: string;
-    templateId: { _id: string; name: string };
-    intervalDays: number;
-    isActive: boolean;
-  } | null;
-  onClose: () => void;
-}
-
-interface Template {
+export interface Group extends Repeat {
   _id: string;
   name: string;
-  subject: string;
-  isBlockBased?: boolean;
+  templateId: { _id: string; name: string; subject?: string } | null;
+  isActive: boolean;
+  subscriberCount?: number;
 }
 
-export default function GroupModal({ group, onClose }: GroupModalProps) {
-  const [formData, setFormData] = useState({
-    name: "",
-    templateId: "",
-    intervalDays: 30,
-    isActive: true,
-  });
-  const [templates, setTemplates] = useState<Template[]>([]);
-  const [loading, setLoading] = useState(false);
+export default function GroupModal({ group, onClose }: { group?: Group | null; onClose: (saved?: boolean) => void }) {
+  const { data: templates, error: loadError } = useApi<EmailTemplate[]>("/api/templates");
+  const [form, setForm] = useState({
+    name: group?.name ?? "",
+    templateId: group?.templateId?._id ?? "",
+    intervalDays: group?.intervalDays ?? 30,
+    repeatUnit: group ? group.repeatUnit ?? "days" : "months",
+    isActive: group?.isActive ?? true,
+  } as Repeat & { name: string; templateId: string; isActive: boolean });
+  const [custom, setCustom] = useState(!INTERVALS.some((o) => sameRepeat(o, form)));
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    fetchTemplates();
-    if (group) {
-      setFormData({
-        name: group.name,
-        templateId: group.templateId._id,
-        intervalDays: group.intervalDays,
-        isActive: group.isActive,
-      });
-    }
-  }, [group]);
-
-  const fetchTemplates = async () => {
-    try {
-      const res = await fetch('/api/templates');
-      if (res.ok) {
-        const data = await res.json();
-        setTemplates(data);
-      }
-    } catch (error) {
-      console.error('Failed to fetch templates:', error);
-    }
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const save = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
+    setBusy(true);
     setError("");
-
     try {
-      const url = group ? `/api/groups/${group._id}` : '/api/groups';
-      const method = group ? 'PUT' : 'POST';
-
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-
-      if (res.ok) {
-        onClose();
-      } else {
-        const data = await res.json();
-        // Handle error - convert object to string if needed
-        if (typeof data.error === 'string') {
-          setError(data.error);
-        } else if (data.error && data.error.message) {
-          setError(data.error.message);
-        } else if (data.message) {
-          setError(data.message);
-        } else {
-          setError('Failed to save group');
-        }
-      }
+      await api(group ? `/api/groups/${group._id}` : "/api/groups", group ? "PUT" : "POST", form);
+      onClose(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
-    } finally {
-      setLoading(false);
+      setError(messageOf(err));
+      setBusy(false);
     }
   };
 
+  const close = () => onClose();
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg max-w-md w-full p-6">
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-bold">
-            {group ? 'Edit Group' : 'Create Group'}
-          </h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
-            <X className="w-6 h-6" />
-          </button>
+    <Modal title={group ? "Edit group" : "New group"} description="Everyone in a group gets the same email, at the same rhythm." onClose={close}>
+      {!templates ? (loadError ? <FormError message={loadError} /> : <MailLoader />) : templates.length === 0 ? (
+        <div className="py-4 text-center">
+          <p className="text-lg font-semibold">Write an email first</p>
+          <p className="mx-auto mt-1 max-w-sm text-ink-soft">A group needs an email template to send. It takes a minute.</p>
+          <Link href="/dashboard/templates" className="btn-primary mt-5">Go to templates</Link>
         </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
-              {error}
-            </div>
-          )}
-
-          <div>
-            <label className="label">Group Name *</label>
-            <input
-              type="text"
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="input"
-              required
-              placeholder="e.g., Premium Renewals"
-            />
-          </div>
-
-          <div>
-            <label className="label">Template *</label>
-            <select
-              value={formData.templateId}
-              onChange={(e) => setFormData({ ...formData, templateId: e.target.value })}
-              className="input"
-              required
-            >
-              <option value="">Select a template</option>
-              {templates.map((template) => (
-                <option key={template._id} value={template._id}>
-                  {template.name} {template.isBlockBased && '(Block)'}
-                </option>
-              ))}
+      ) : (
+        <form onSubmit={save} className="space-y-5">
+          <FormError message={error} />
+          <Field label="Group name">
+            <input className="input" required maxLength={100} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Hosting renewals" />
+          </Field>
+          <Field label="Email to send">
+            <select className="input" required value={form.templateId} onChange={(e) => setForm({ ...form, templateId: e.target.value })}>
+              <option value="">Choose a template</option>
+              {templates.map((t) => <option key={t._id} value={t._id}>{t.name}</option>)}
             </select>
-          </div>
-
-          <div>
-            <label className="label">Send Interval (days) *</label>
-            <input
-              type="number"
-              min="1"
-              value={formData.intervalDays}
-              onChange={(e) =>
-                setFormData({ ...formData, intervalDays: parseInt(e.target.value) })
-              }
-              className="input"
-              required
-            />
-            <p className="text-xs text-gray-500 mt-1">
-              How often to send emails (30 = monthly)
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              id="isActive"
-              checked={formData.isActive}
-              onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
-              className="rounded"
-            />
-            <label htmlFor="isActive" className="text-sm text-gray-700">
-              Active (emails will be sent)
-            </label>
-          </div>
-
-          <div className="flex gap-3 pt-4">
-            <button
-              type="button"
-              onClick={onClose}
-              className="flex-1 btn-secondary"
-              disabled={loading}
-            >
-              Cancel
-            </button>
-            <button type="submit" className="flex-1 btn-primary" disabled={loading}>
-              {loading ? 'Saving...' : group ? 'Update' : 'Create'}
-            </button>
-          </div>
+          </Field>
+          <fieldset>
+            <legend className="label">Repeat</legend>
+            <div className="flex flex-wrap gap-2">
+              {INTERVALS.map((o) => (
+                <button key={o.label} type="button" className="choice" aria-pressed={!custom && sameRepeat(o, form)}
+                  onClick={() => { setCustom(false); setForm({ ...form, intervalDays: o.intervalDays, repeatUnit: o.repeatUnit }); }}>{o.label}</button>
+              ))}
+              <button type="button" className="choice" aria-pressed={custom} onClick={() => { setCustom(true); setForm({ ...form, repeatUnit: "days" }); }}>Every so many days</button>
+            </div>
+            {custom ? (
+              <Field label="Days between emails" className="mt-4">
+                <input type="number" className="input max-w-[140px]" required min={1} max={3650} value={form.intervalDays || ""} onChange={(e) => setForm({ ...form, intervalDays: e.target.valueAsNumber || 0 })} />
+              </Field>
+            ) : form.repeatUnit === "months" && <p className="hint">Keeps the same day. The 31st becomes the last day in shorter months.</p>}
+          </fieldset>
+          <label className="flex min-h-[44px] items-center gap-3">
+            <input type="checkbox" className="h-5 w-5 accent-primary-600" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
+            <span><span className="font-semibold">Sending is on</span><span className="block text-sm text-ink-soft">Turn off to pause the whole group.</span></span>
+          </label>
+          <ModalActions>
+            <button type="button" onClick={close} className="btn-secondary">Cancel</button>
+            <button className="btn-primary" disabled={busy}>{busy ? "Saving…" : "Save group"}</button>
+          </ModalActions>
         </form>
-      </div>
-    </div>
+      )}
+    </Modal>
   );
 }

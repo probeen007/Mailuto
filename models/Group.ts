@@ -6,6 +6,7 @@ export interface IGroup {
   name: string;
   templateId: mongoose.Types.ObjectId;
   intervalDays: number; // How often to send (default 30 for monthly)
+  repeatUnit?: "days" | "months"; // "months" keeps the day of the month: 30 = 1 month, 90 = 3, 365 = 12
   isActive: boolean; // Can pause entire group
   createdAt: Date;
   updatedAt: Date;
@@ -34,6 +35,11 @@ const GroupSchema = new Schema<IGroup>(
       required: true,
       default: 30,
       min: 1,
+    },
+    repeatUnit: {
+      type: String,
+      enum: ['days', 'months'],
+      default: 'days',
     },
     isActive: {
       type: Boolean,

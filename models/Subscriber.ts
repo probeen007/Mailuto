@@ -11,6 +11,12 @@ export interface ISubscriber {
   nextSendDate?: Date; // NEW: When to send next email
   isActive?: boolean; // NEW: Can pause individual subscriber
   customVariables?: Record<string, string>;
+  sendDay?: number; // day of month to keep for monthly repeats
+  dueDay?: number;
+  lastSentAt?: Date;
+  lastError?: string;
+  failCount?: number;
+  unsubscribedAt?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -63,6 +69,12 @@ const SubscriberSchema = new Schema<ISubscriber>(
       required: false,
       default: {},
     },
+    sendDay: Number,
+    dueDay: Number,
+    lastSentAt: Date,
+    lastError: String,
+    failCount: Number,
+    unsubscribedAt: Date,
   },
   {
     timestamps: true,

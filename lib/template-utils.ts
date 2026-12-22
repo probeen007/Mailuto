@@ -1,45 +1,20 @@
-export function replaceTemplateVariables(
-  template: string,
-  variables: Record<string, string>
-): string {
-  if (!template) return '';
-  
-  let result = template;
-  
-  for (const [key, value] of Object.entries(variables)) {
-    // Escape special regex characters in the key
-    const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    // Match {{key}} with optional whitespace around the key
-    const regex = new RegExp(`\\{\\{\\s*${escapedKey}\\s*\\}\\}`, 'g');
-    // Handle null/undefined values and convert to string safely
-    const replacement = value != null ? String(value) : '';
-    result = result.replace(regex, replacement);
-  }
-  
-  return result;
+const PLACEHOLDER = /\{\{\s*([^{}]+?)\s*\}\}/g;
+
+/** Fills {{placeholders}} in one pass, so a value that contains {{...}} or $& stays as typed. */
+export function replaceTemplateVariables(template: string, variables: Record<string, string>): string {
+  return (template ?? '').replace(PLACEHOLDER, (match, key) =>
+    Object.prototype.hasOwnProperty.call(variables, key) ? String(variables[key] ?? '') : match);
 }
 
-export const DEFAULT_VARIABLES = ['name', 'service', 'nextDate'];
+/** Names used in the text that have no value. */
+export const missingVariables = (text: string, variables: Record<string, string>): string[] =>
+  Array.from(new Set(Array.from(text.matchAll(PLACEHOLDER), (m) => m[1]))).filter((k) => !Object.prototype.hasOwnProperty.call(variables, k));
 
-// Get all available variables including custom ones
-export function getAvailableVariables(customVariables?: Record<string, string>): string[] {
-  const variables = [...DEFAULT_VARIABLES];
-  if (customVariables) {
-    variables.push(...Object.keys(customVariables));
-  }
-  return variables;
-}
+export const escapeHtml = (text: string) =>
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export function validateTemplateVariables(text: string, customVariables?: Record<string, string>): boolean {
-  const variableRegex = /\{\{(\w+)\}\}/g;
-  const allowedVars = getAvailableVariables(customVariables);
-  let match;
-
-  while ((match = variableRegex.exec(text)) !== null) {
-    const variable = match[1];
-    if (!allowedVars.includes(variable)) {
-      return false;
-    }
-  }
-  return true;
+/** Plain text keeps its line breaks in the email. Text that already contains HTML is left alone. */
+export function textToHtml(text: string): string {
+  if (/<\/?[a-z][^>]*>/i.test(text)) return text;
+  return `<div style="font:16px/1.6 Arial,sans-serif;color:#222222">${escapeHtml(text).replace(/\r?\n/g, '<br>')}</div>`;
 }

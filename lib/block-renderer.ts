@@ -30,7 +30,7 @@ function renderTextBlock(block: TextBlock, variables: Record<string, string>): s
     <tr>
       <td style="padding: 0 20px;">
         <p style="margin: 0; padding: 0; font-size: ${fontSize}px; font-weight: ${fontWeight}; text-align: ${textAlign}; color: ${color}; line-height: 1.6;">
-          ${escapeHtml(content)}
+          ${escapeHtml(content).replace(/\r?\n/g, "<br>")}
         </p>
       </td>
     </tr>
@@ -213,32 +213,4 @@ export function renderBlocksToHTML(
 </body>
 </html>
   `.trim();
-}
-
-/**
- * Renders blocks to plain text (fallback for text-only email clients)
- */
-export function renderBlocksToPlainText(
-  blocks: EmailBlock[],
-  variables: Record<string, string> = {}
-): string {
-  const sortedBlocks = [...blocks].sort((a, b) => a.order - b.order);
-
-  return sortedBlocks
-    .map(block => {
-      switch (block.type) {
-        case 'text':
-          return replaceTemplateVariables(block.content, variables);
-        case 'button':
-          return `[${replaceTemplateVariables(block.label, variables)}](${replaceTemplateVariables(block.url, variables)})`;
-        case 'divider':
-          return '---';
-        case 'spacer':
-          return '\n';
-        default:
-          return '';
-      }
-    })
-    .filter(Boolean)
-    .join('\n\n');
 }

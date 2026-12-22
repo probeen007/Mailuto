@@ -1,19 +1,26 @@
 "use client";
 
+import { useState } from "react";
+import { createPortal } from "react-dom";
 import { signInWithGoogle } from "@/app/actions/auth";
+import MailLoader from "@/components/ui/mail-loader";
 
-interface SignInButtonProps {
-  children: React.ReactNode;
-  className?: string;
-}
+export default function SignInButton({ children, className }: { children: React.ReactNode; className?: string }) {
+  const [pending, setPending] = useState(false);
 
-export default function SignInButton({ children, className }: SignInButtonProps) {
+  const handleClick = async () => {
+    setPending(true);
+    try {
+      await signInWithGoogle();
+    } catch {
+      setPending(false);
+    }
+  };
+
   return (
-    <button
-      onClick={() => signInWithGoogle()}
-      className={className}
-    >
-      {children}
-    </button>
+    <>
+      <button type="button" onClick={handleClick} disabled={pending} className={className}>{children}</button>
+      {pending && createPortal(<MailLoader full label="Taking you to Google" />, document.body)}
+    </>
   );
 }

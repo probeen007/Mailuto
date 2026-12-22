@@ -1,77 +1,89 @@
+"use client";
+
 import Link from "next/link";
-import { Users, Mail, FolderKanban, Plus } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+import PageHeader from "@/components/ui/page-header";
+import LoadError from "@/components/ui/load-error";
+import MailLoader from "@/components/ui/mail-loader";
+import Uto from "@/components/art/uto";
+import PeopleList from "@/components/subscribers/people-list";
+import type { Group } from "@/components/groups/group-modal";
+import type { EmailTemplate } from "@/lib/render-template";
+import { useApi } from "@/lib/use-api";
+import { groupIdOf, statusOf, type Person } from "@/lib/people";
+import { shortDay } from "@/lib/schedule";
 
 export default function DashboardPage() {
+  const people = useApi<Person[]>("/api/subscribers");
+  const groups = useApi<Group[]>("/api/groups");
+  const templates = useApi<EmailTemplate[]>("/api/templates");
+  const all = [people, groups, templates];
+  const error = all.find((a) => a.error)?.error;
+
+  if (!people.data || !groups.data || !templates.data) {
+    return error ? <LoadError message={error} onRetry={() => all.forEach((a) => a.reload())} /> : <MailLoader label="Opening your mailroom" />;
+  }
+
+  const steps = [
+    { done: templates.data.length > 0, title: "Write the email", text: "One message with placeholders for names and dates.", href: "/dashboard/templates" },
+    { done: groups.data.length > 0, title: "Make a group", text: "Choose which email it sends, and how often.", href: "/dashboard/groups" },
+    { done: people.data.length > 0, title: "Add your people", text: "One by one, or import a list.", href: "/dashboard/subscribers" },
+  ];
+  const next = steps.findIndex((s) => !s.done);
+
+  if (next !== -1) {
+    return (
+      <>
+        <PageHeader title="Let's set up your first reminder" description="Three short jobs, then it runs by itself." />
+        <div className="grid items-center gap-6 lg:grid-cols-[3fr_2fr]">
+          <ol className="space-y-3">
+            {steps.map((s, i) => (
+              <li key={s.title} className={`flex flex-col gap-4 rounded-[20px] p-5 sm:flex-row sm:items-center ${i === next ? "bg-white ring-2 ring-primary-600" : "bg-white ring-1 ring-line"}`}>
+                <div className="flex min-w-0 flex-1 items-start gap-4">
+                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full font-bold ${s.done ? "bg-primary-600 text-white" : "bg-primary-100 text-primary-800"}`}>{s.done ? <Check className="h-5 w-5" aria-label="Done" /> : i + 1}</span>
+                  <div><h2 className="text-lg font-bold">{s.title}</h2><p className="text-ink-soft">{s.text}</p></div>
+                </div>
+                {i === next && <Link href={s.href} className="btn-primary">Start <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+              </li>
+            ))}
+          </ol>
+          <Uto pose="wave" className="mx-auto hidden w-64 lg:block" />
+        </div>
+      </>
+    );
+  }
+
+  const paused = new Set(groups.data.filter((g) => !g.isActive).map((g) => g._id));
+  const status = (p: Person) => statusOf(p, !paused.has(groupIdOf(p)));
+  const problems = people.data.filter((p) => status(p).tone === "problem");
+  const upcoming = people.data.filter((p) => status(p).tone === "good").sort((a, b) => a.nextSendDate!.localeCompare(b.nextSendDate!));
+
   return (
-    <div className="animate-fade-in">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
-        <p className="text-gray-600">Manage your email automation</p>
-      </div>
-
-      <div className="grid md:grid-cols-3 gap-6 mb-8">
-        <Link href="/dashboard/groups" className="card hover:scale-105 transition-transform duration-200 cursor-pointer">
-          <div className="flex items-center gap-4">
-            <div className="p-3 bg-primary-100 rounded-lg">
-              <FolderKanban className="w-6 h-6 text-primary-600" />
-            </div>
-            <div>
-              <h3 className="font-semibold text-gray-900">Groups</h3>
-              <p className="text-sm text-gray-600">Organize subscribers</p>
-            </div>
-          </div>
-        </Link>
-
-        <Link href="/dashboard/subscribers" className="card hover:scale-105 transition-transform duration-200 cursor-pointer">
-          <div className="flex items-center gap-4">
-            <div className="p-3 bg-accent-100 rounded-lg">
-              <Users className="w-6 h-6 text-accent-600" />
-            </div>
-            <div>
-              <h3 className="font-semibold text-gray-900">Subscribers</h3>
-              <p className="text-sm text-gray-600">Manage your contacts</p>
-            </div>
-          </div>
-        </Link>
-
-        <Link href="/dashboard/templates" className="card hover:scale-105 transition-transform duration-200 cursor-pointer">
-          <div className="flex items-center gap-4">
-            <div className="p-3 bg-green-100 rounded-lg">
-              <Mail className="w-6 h-6 text-green-600" />
-            </div>
-            <div>
-              <h3 className="font-semibold text-gray-900">Templates</h3>
-              <p className="text-sm text-gray-600">Create email templates</p>
-            </div>
-          </div>
-        </Link>
-      </div>
-
-      <div className="card bg-gradient-to-r from-primary-500 to-accent-500 text-white">
-        <h2 className="text-2xl font-bold mb-4">Quick Start</h2>
-        <ol className="space-y-3 mb-6">
-          <li className="flex items-start gap-3">
-            <span className="flex-shrink-0 w-6 h-6 bg-white text-primary-600 rounded-full flex items-center justify-center text-sm font-bold">1</span>
-            <span>Create email templates using variables like {`{{name}}`}, {`{{email}}`}, {`{{service}}`}, {`{{nextDate}}`}</span>
-          </li>
-          <li className="flex items-start gap-3">
-            <span className="flex-shrink-0 w-6 h-6 bg-white text-primary-600 rounded-full flex items-center justify-center text-sm font-bold">2</span>
-            <span>Create groups with your templates and set email sending intervals</span>
-          </li>
-          <li className="flex items-start gap-3">
-            <span className="flex-shrink-0 w-6 h-6 bg-white text-primary-600 rounded-full flex items-center justify-center text-sm font-bold">3</span>
-            <span>Add subscribers to groups individually or bulk import via CSV</span>
-          </li>
-          <li className="flex items-start gap-3">
-            <span className="flex-shrink-0 w-6 h-6 bg-white text-primary-600 rounded-full flex items-center justify-center text-sm font-bold">4</span>
-            <span>Emails are automatically sent based on each subscriber&apos;s individual schedule</span>
-          </li>
-        </ol>
-        <Link href="/dashboard/templates" className="btn bg-white text-primary-600 hover:bg-gray-100">
-          <Plus className="inline w-4 h-4 mr-2" />
-          Create Your First Template
-        </Link>
-      </div>
-    </div>
+    <>
+      <PageHeader title={problems.length ? `${problems.length} ${problems.length === 1 ? "person needs" : "people need"} your attention` : "Everything is on track"}
+        description={`${upcoming.length} ${upcoming.length === 1 ? "reminder" : "reminders"} scheduled.`} />
+      {problems.length > 0 && (
+        <section className="mb-10">
+          <PeopleList people={problems.slice(0, 5)} pausedGroups={paused} onChange={people.reload} />
+          {problems.length > 5 && <Link href="/dashboard/subscribers" className="btn-secondary mt-4">See all {problems.length}</Link>}
+        </section>
+      )}
+      <section>
+        <h2 className="mb-4 text-xl font-bold">Going out next</h2>
+        {upcoming.length ? (
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {upcoming.slice(0, 6).map((p) => (
+              <li key={p._id} className="rounded-[20px] bg-white p-5 ring-1 ring-line">
+                <p className="font-display text-lg font-bold text-primary-700">{status(p).label.replace("Sends ", "").replace(/^./, (c) => c.toUpperCase())}</p>
+                <p className="mt-1 truncate font-semibold">{p.name}</p>
+                <p className="truncate text-sm text-ink-soft">{p.service}, {shortDay(p.nextSendDate!)}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="card flex items-center gap-5"><Uto pose="sleep" className="w-24 shrink-0" /><p className="text-ink-soft">No reminders are scheduled. Resume someone, or add a new subscriber.</p></div>
+        )}
+      </section>
+    </>
   );
 }
