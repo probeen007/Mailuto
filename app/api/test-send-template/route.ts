@@ -8,15 +8,17 @@ import type { EmailBlock } from "@/types/email-blocks";
 export async function POST(req: NextRequest) {
   try {
     const session = await auth();
-    if (!session?.user) {
+    // Tests only ever go to the signed-in user, so this can't be used to mail strangers
+    const email = session?.user?.email;
+    if (!email) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { email, subject, body, blocks, isBlockBased } = await req.json();
+    const { subject, body, blocks, isBlockBased } = await req.json();
 
-    if (!email || !subject) {
+    if (!subject) {
       return NextResponse.json(
-        { error: "Email and subject are required" },
+        { error: "Subject is required" },
         { status: 400 }
       );
     }
@@ -58,11 +60,15 @@ export async function POST(req: NextRequest) {
     }
 
     // Send test email
-    await sendEmail({
+    const sent = await sendEmail({
       to: email,
       subject: processedSubject,
       body: processedBody,
     });
+
+    if (!sent) {
+      return NextResponse.json({ error: "Failed to send test email" }, { status: 502 });
+    }
 
     return NextResponse.json({ 
       success: true, 

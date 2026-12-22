@@ -17,8 +17,8 @@ export async function GET(request: Request) {
   const authHeader = request.headers.get('authorization');
   const cronSecret = process.env.CRON_SECRET;
   
-  // If CRON_SECRET is set, enforce authentication
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
+  // Fail closed: no CRON_SECRET configured means nobody can trigger sends
+  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
     return NextResponse.json(
       { error: 'Unauthorized - Invalid or missing CRON_SECRET' },
       { status: 401 }

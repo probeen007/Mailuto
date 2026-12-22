@@ -8,6 +8,8 @@ export default function TestPage() {
   const [result, setResult] = useState<any>(null);
 
   const handleTestSend = async () => {
+    if (!confirm("This sends real emails to up to 50 of your active subscribers now. Continue?")) return;
+
     setLoading(true);
     setResult(null);
 

@@ -28,7 +28,6 @@ export default function TemplateModal({ template, onClose }: TemplateModalProps)
   const [subscribers, setSubscribers] = useState<any[]>([]);
   const [subscribersLoaded, setSubscribersLoaded] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
-  const [testEmail, setTestEmail] = useState("");
   const [sendingTest, setSendingTest] = useState(false);
   const { showToast } = useToast();
 
@@ -134,29 +133,22 @@ export default function TemplateModal({ template, onClose }: TemplateModalProps)
   };
 
   const handleTestSend = async () => {
-    if (!testEmail || !testEmail.includes('@')) {
-      showToast('Please enter a valid email address', 'error');
-      return;
-    }
-
     setSendingTest(true);
     try {
       const res = await fetch('/api/test-send-template', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          email: testEmail,
           subject: formData.subject,
           body: formData.body,
           isBlockBased: false,
         }),
       });
 
+      const data = await res.json();
       if (res.ok) {
-        showToast('Test email sent successfully!', 'success');
-        setTestEmail('');
+        showToast(data.message, 'success');
       } else {
-        const data = await res.json();
         showToast(data.error || 'Failed to send test email', 'error');
       }
     } catch (err) {
@@ -318,24 +310,15 @@ export default function TemplateModal({ template, onClose }: TemplateModalProps)
               <Send className="w-5 h-5 text-purple-600" />
               <h3 className="font-semibold text-purple-900">Test Email</h3>
             </div>
-            <p className="text-sm text-purple-700 mb-3">Send a test email to yourself with sample data</p>
-            <div className="flex gap-2">
-              <input
-                type="email"
-                value={testEmail}
-                onChange={(e) => setTestEmail(e.target.value)}
-                placeholder="your.email@example.com"
-                className="input flex-1"
-              />
-              <button
-                type="button"
-                onClick={handleTestSend}
-                disabled={sendingTest || !testEmail}
-                className="px-4 py-2 bg-purple-600 text-white rounded-lg font-medium hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-              >
-                {sendingTest ? 'Sending...' : 'Send'}
-              </button>
-            </div>
+            <p className="text-sm text-purple-700 mb-3">Send a test with sample data to the email you signed in with</p>
+            <button
+              type="button"
+              onClick={handleTestSend}
+              disabled={sendingTest || !formData.subject || !formData.body}
+              className="px-4 py-2 bg-purple-600 text-white rounded-lg font-medium hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              {sendingTest ? 'Sending...' : 'Send test to me'}
+            </button>
           </div>
 
           <div className="flex gap-3">
