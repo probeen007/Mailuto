@@ -26,7 +26,7 @@ export default function DashboardNav({ user }: Props) {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4">
+        <div className="mx-auto flex h-16 max-w-5xl items-center gap-4 px-4">
           <Link href="/dashboard" aria-label="Mailuto dashboard"><Logo /></Link>
           <nav aria-label="Main" className="hidden flex-1 gap-1 lg:flex">
             {ITEMS.map(({ href, label, Icon }) => (

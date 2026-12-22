@@ -94,7 +94,7 @@ export default function BulkImport({ onClose, defaultGroupId = "" }: { onClose: 
             <button type="button" onClick={download} className="btn-secondary shrink-0"><Download className="h-4 w-4" aria-hidden="true" /> Download sample</button>
           </div>
           <dl className="mt-4 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
-            {[["name, email, service", "Needed for every row."], ["nextSendDate", "When the first email goes out, like 2027-01-31."], ["nextDate", "The due date shown in the email. Optional."], ["any other column", "Becomes a placeholder. A column named amount gives you {{amount}}."]].map(([k, v]) => (
+            {[["name, email, service", "Needed for every row."], ["nextSendDate", "When the first email goes out, like 2027-01-31."], ["nextDate", "The due date shown in the email. Optional."], ["any other column", "Extra details for the email, such as an amount to pay."]].map(([k, v]) => (
               <div key={k} className="contents"><dt><span className="token">{k}</span></dt><dd className="-mt-1 mb-1 text-ink-soft sm:m-0">{v}</dd></div>
             ))}
           </dl>

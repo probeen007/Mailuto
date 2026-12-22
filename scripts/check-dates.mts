@@ -29,3 +29,13 @@ assert.match(rowError({ ...rows[0], nextSendDate: "31/12/2027" })!, /not a date/
 assert.match(rowError({ name: "A", email: "nope", service: "x" })!, /not an email/);
 assert.match(rowError({ email: "a@x.co" })!, /Missing name, service/);
 console.log("dates and CSV: all ok");
+
+// Friendly labels must survive the trip to the saved template and back
+{
+  const { fromFriendly, toFriendly } = await import("../lib/placeholders.ts");
+  const names = ["name", "nextDate", "amount", "Name"];
+  const saved = "Hi {{name}}, {{amount}} by {{nextDate}} {{Name}} [note]";
+  if (toFriendly(saved) !== "Hi [Name], [amount] by [Due date] {{Name}} [note]") throw new Error("toFriendly");
+  if (fromFriendly(toFriendly(saved), names) !== saved) throw new Error("fromFriendly");
+  console.log("placeholders: ok");
+}

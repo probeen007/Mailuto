@@ -79,7 +79,7 @@ dialog::backdrop {
 .art { overflow: visible; }
 /* .stage is moved by framer-motion, which sets its own origins in viewBox units */
 .art:not(.stage) * { transform-box: fill-box; transform-origin: center; }
-.art text { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 700; }
+.art text { font-family: var(--font-display), system-ui, sans-serif; font-weight: 700; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes belt { to { stroke-dashoffset: -48; } }

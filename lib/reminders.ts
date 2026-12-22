@@ -5,6 +5,7 @@ import User from "@/models/User";
 import SendLog from "@/models/SendLog";
 import { sendEmail } from "@/lib/email";
 import { missingVariables, replaceTemplateVariables } from "@/lib/template-utils";
+import { labelOf } from "@/lib/placeholders";
 import { renderTemplate } from "@/lib/render-template";
 import { cycleAfter, longDate, nextCycle } from "@/lib/schedule";
 import { unsubscribeToken } from "@/lib/unsubscribe";
@@ -67,7 +68,7 @@ export async function compose(sub: any, group: any, nextSendDate: Date, origin: 
   const subject = replaceTemplateVariables(template.subject, variables).replace(/\s+/g, " ").trim();
   const source = `${template.subject} ${template.isHtmlMode ? template.htmlBody : template.isBlockBased ? JSON.stringify(template.blocks) : template.body}`;
   const missing = missingVariables(source, variables);
-  if (missing.length) throw new Error(`No value for ${missing.map((m) => `{{${m}}}`).join(", ")}`);
+  if (missing.length) throw new Error(`No value for ${missing.map((m) => `"${labelOf(m)}"`).join(", ")}`);
   const url = `${origin}/u/${unsubscribeToken(String(sub._id))}`;
   return {
     to: sub.email as string,

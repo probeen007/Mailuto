@@ -53,7 +53,7 @@ function renderImageBlock(block: ImageBlock, variables: Record<string, string>):
     <img src="${escapeHtml(imageUrl)}" 
          alt="${altText}" 
          width="${width}" 
-         style="display: block; ${alignStyle} max-width: 100%; height: auto; border: 0;" />
+         style="display: block; ${alignStyle} width: 100%; max-width: ${width}px; height: auto; border: 0;" />
   `;
 
   const content = block.linkUrl 

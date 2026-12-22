@@ -10,10 +10,10 @@ import TryIt from "@/components/landing/try-it";
 import Control from "@/components/landing/control";
 
 const KINDS = [
-  { title: "Build with blocks", text: "Stack text, pictures and buttons, and see the email take shape beside them.", Art: BlocksArt, box: "md:col-span-3 bg-accent-100" },
+  { title: "Drag and drop", text: "Move text, pictures and buttons into place, and see the email take shape beside them.", Art: BlocksArt, box: "md:col-span-3 bg-accent-100" },
   { title: "Just type", text: "A plain note is often all a reminder needs.", Art: TextArt, box: "md:col-span-2 bg-white ring-1 ring-line" },
-  { title: "Paste HTML", text: "Already have a design? Bring the code and add your placeholders.", Art: HtmlArt, box: "md:col-span-2 bg-white ring-1 ring-line" },
-  { title: "Import your list", text: "Upload a CSV file. Extra columns become placeholders you can use in the email.", Art: CsvArt, box: "md:col-span-3 bg-primary-100" },
+  { title: "Paste HTML", text: "Already have a design? Paste its code and send it as it is.", Art: HtmlArt, box: "md:col-span-2 bg-white ring-1 ring-line" },
+  { title: "Import your list", text: "Upload a CSV file. Extra columns, such as an amount, can go in the email too.", Art: CsvArt, box: "md:col-span-3 bg-primary-100" },
 ];
 
 export default function HomePage() {
@@ -31,11 +31,11 @@ export default function HomePage() {
       </header>
 
       <main className="overflow-x-clip">
-        <section className="mx-auto grid max-w-7xl items-center gap-6 px-4 pb-8 pt-10 md:min-h-[calc(100dvh-4rem)] md:grid-cols-[5fr_7fr] md:py-8">
+        <section className="bg-primary-200"><div className="mx-auto grid max-w-7xl items-center gap-4 px-4 pb-6 pt-10 md:grid-cols-2 md:py-8 lg:gap-8">
           <div className="animate-slide-up">
-            <h1 className="text-5xl font-extrabold leading-[1.02] tracking-tight lg:text-6xl">Reminders that send themselves</h1>
-            <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-ink-soft md:text-xl">
-              Write one email and add your people. Mailuto fills in names and dates, then sends it on the day.
+            <h1 className="text-5xl font-extrabold leading-[1.02] tracking-tight lg:text-7xl">Reminders that send themselves</h1>
+            <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-ink md:text-xl">
+              Drag together one email and add your people. Mailuto fills in names and dates, then sends it on the day.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <SignInButton className="btn-primary px-6 text-lg">Sign in with Google <ArrowRight className="h-5 w-5" aria-hidden="true" /></SignInButton>
@@ -43,7 +43,7 @@ export default function HomePage() {
             </div>
           </div>
           <Machine className="w-full" />
-        </section>
+        </div></section>
 
         <Story />
         <TryIt />
@@ -51,10 +51,10 @@ export default function HomePage() {
 
         <section className="mx-auto max-w-7xl px-4">
           <h2 className="text-4xl font-extrabold tracking-tight md:text-5xl">Bring what you have</h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-5">
+          <div className="mt-7 grid gap-4 md:grid-cols-5">
             {KINDS.map(({ title, text, Art, box }) => (
               <article key={title} className={`reveal flex flex-col rounded-[20px] p-6 ${box}`}>
-                <Art className="mb-5 h-44 w-full" />
+                <Art className="mb-4 h-40 w-full" />
                 <h3 className="text-2xl font-bold">{title}</h3>
                 <p className="mt-1.5 max-w-[46ch] text-ink-soft">{text}</p>
               </article>
@@ -62,13 +62,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 py-20 md:py-28">
-          <div className="reveal grid items-center gap-6 rounded-[20px] bg-primary-200 p-8 md:grid-cols-[3fr_2fr] md:p-14">
+        <section className="mx-auto max-w-7xl px-4 py-14 md:py-20">
+          <div className="reveal grid items-center gap-6 rounded-[20px] bg-primary-200 p-8 md:grid-cols-2 md:px-14 md:py-8">
             <div>
               <h2 className="max-w-[16ch] text-4xl font-extrabold tracking-tight md:text-5xl">Hand over the next reminder</h2>
               <SignInButton className="btn-primary mt-7 px-6 text-lg">Sign in with Google <ArrowRight className="h-5 w-5" aria-hidden="true" /></SignInButton>
             </div>
-            <Uto pose="run" className="mx-auto w-full max-w-[300px]" />
+            <Uto pose="run" className="mx-auto w-full max-w-[260px]" />
           </div>
         </section>
       </main>

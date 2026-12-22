@@ -5,14 +5,8 @@ import { motion, MotionConfig } from "framer-motion";
 
 const INK = "#1b1740";
 const PEOPLE = ["Asha", "Bikram", "Mei"];
-const TOKENS = [
-  { label: "{{name}}", x: 206, y: 130, w: 112 },
-  { label: "{{service}}", x: 174, y: 213, w: 146 },
-  { label: "{{nextDate}}", x: 174, y: 279, w: 158 },
-];
-
 const STEPS = [
-  { title: "Write the email once", text: "Put {{name}}, {{service}} or {{nextDate}} where the details change. The rest stays the same for everyone." },
+  { title: "Drag your email together", text: "Drop in text, pictures and buttons. Add a name or due date with one tap, and it changes for each person." },
   { title: "Put people in a group", text: "A group shares one email and one rhythm, such as every 30 days. Add people one by one or import a CSV file." },
   { title: "Let the days go by", text: "Everyone has their own send date, so Asha can be due on the 4th and Mei on the 19th. Nothing for you to remember." },
   { title: "Each letter leaves on its day", text: "Mailuto fills in the details, sends the email and sets the next date. Then the wait starts again." },
@@ -20,6 +14,19 @@ const STEPS = [
 
 const spring = { type: "spring", stiffness: 90, damping: 17 } as const;
 const show = (on: boolean) => ({ opacity: on ? 1 : 0 });
+
+const dropIn = (i: number) => ({
+  initial: { y: -90, opacity: 0 }, whileInView: { y: 0, opacity: 1 }, viewport: { once: true }, transition: { ...spring, delay: 0.25 + i * 0.35 },
+});
+
+function Chip({ x, y, w, label }: { x: number; y: number; w: number; label: string }) {
+  return (
+    <>
+      <rect x={x} y={y} width={w} height="31" rx="9" fill="#ffedbd" strokeWidth="3" />
+      <text x={x + w / 2} y={y + 22} textAnchor="middle" fontSize="17" fill="#6b4000" stroke="none">{label}</text>
+    </>
+  );
+}
 
 /** The same props carried through four scenes: letter, group tray, 30-day dial, delivery. */
 function Stage({ step }: { step: number }) {
@@ -48,15 +55,21 @@ function Stage({ step }: { step: number }) {
 
       <motion.g initial={false} animate={letter} transition={spring}>
         <rect x="146" y="96" width="268" height="332" rx="16" fill="#fff" />
-        <text x="174" y="152" fontSize="21" fill={INK} stroke="none">Hi</text>
-        <path d="M174 196h206M344 229h36M174 328h206M174 358h130" stroke="#d5ceff" strokeWidth="9" />
-        {TOKENS.map(({ label, x, y, w }, i) => (
-          <motion.g key={label} initial={{ y: -70, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }}
-            transition={{ ...spring, delay: 0.25 + i * 0.22 }}>
-            <rect x={x} y={y} width={w} height="32" rx="9" fill="#ffedbd" strokeWidth="3" />
-            <text x={x + w / 2} y={y + 22} textAnchor="middle" fontSize="17" fill="#6b4000" stroke="none">{label}</text>
-          </motion.g>
-        ))}
+        <motion.g {...dropIn(0)}>
+          <rect x="166" y="116" width="228" height="88" rx="10" fill="#ffc02e" />
+          <path d="M172 200l58-50 38 32 28-18 60 36z" fill="#f5a800" />
+        </motion.g>
+        <motion.g {...dropIn(1)}>
+          <text x="172" y="246" fontSize="21" fill={INK} stroke="none">Hi</text>
+          <Chip x={204} y={225} w={76} label="Name" />
+          <path d="M174 274h210M174 306h58" stroke="#d5ceff" strokeWidth="9" />
+          <Chip x={248} y={290} w={106} label="Due date" />
+        </motion.g>
+        <motion.g {...dropIn(2)}>
+          <rect x="206" y="350" width="148" height="48" rx="12" fill="#7455fa" />
+          <text x="280" y="381" textAnchor="middle" fontSize="19" fill="#fff" stroke="none">Pay now</text>
+          <motion.path d="M336 380v38l10-9 8 17 9-4-8-17 14-1z" fill="#fff" initial={false} animate={show(step === 0)} />
+        </motion.g>
       </motion.g>
 
       <motion.g initial={false} animate={{ ...show(step === 1), y: step === 1 ? 0 : 60 }} transition={spring}>
@@ -91,25 +104,52 @@ function Stage({ step }: { step: number }) {
   );
 }
 
+// How far the page scrolls per step while the panel stays put
+const TRAVEL = 38;
+
 export default function Story() {
   const [step, setStep] = useState(0);
+  const heading = "Follow one reminder from draft to inbox";
   return (
     <MotionConfig reducedMotion="user">
-      <section id="how-it-works" className="mx-auto max-w-7xl px-4 pt-20 md:pt-28">
-        <h2 className="max-w-2xl text-4xl font-extrabold tracking-tight md:text-5xl">Follow one reminder from draft to inbox</h2>
-        <div className="md:grid md:grid-cols-[5fr_7fr] md:gap-10">
-          <div className="sticky top-16 z-10 -mx-4 h-[44vh] self-start bg-paper px-4 py-2 md:order-2 md:mx-0 md:h-[calc(100dvh-4rem)] md:py-8">
-            <Stage step={step} />
-          </div>
-          <ol className="md:order-1">
+      <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-16 px-4 pt-12 md:pt-14">
+        {/* Phones and tablets: the drawing sticks while the steps pass under it */}
+        <div className="lg:hidden">
+          <h2 className="max-w-2xl text-4xl font-extrabold tracking-tight md:text-5xl">{heading}</h2>
+          <div className="sticky top-16 z-10 -mx-4 mt-2 h-[42vh] bg-paper px-4 py-2"><Stage step={step} /></div>
+          <ol>
             {STEPS.map((s, i) => (
-              <motion.li key={s.title} onViewportEnter={() => setStep(i)} viewport={{ margin: "-55% 0px -40% 0px" }}
-                className="flex min-h-[56vh] flex-col justify-center md:min-h-[88vh]">
-                <h3 className={`text-2xl font-bold transition-colors duration-300 md:text-3xl ${step === i ? "text-primary-700" : "text-ink"}`}>{s.title}</h3>
-                <p className="mt-3 max-w-[44ch] text-lg leading-relaxed text-ink-soft">{s.text}</p>
+              <motion.li key={s.title} onViewportEnter={() => setStep(i)} viewport={{ margin: "-55% 0px -40% 0px" }} className="flex min-h-[38vh] flex-col justify-center">
+                <h3 className={`text-2xl font-bold transition-colors duration-300 ${step === i ? "text-primary-700" : "text-ink"}`}>{s.title}</h3>
+                <p className="mt-2 max-w-[52ch] text-lg leading-relaxed text-ink-soft">{s.text}</p>
               </motion.li>
             ))}
           </ol>
+        </div>
+
+        {/* Desktop: one panel with every step in view. Scrolling, or a click, plays them */}
+        <div className="relative hidden lg:block" style={{ height: `calc(min(100dvh - 6rem, 700px) + ${TRAVEL * STEPS.length}vh)` }}>
+          {STEPS.map((s, i) => (
+            <motion.div key={s.title} id={`step-${i}`} aria-hidden="true" onViewportEnter={() => setStep(i)} viewport={{ margin: "-50% 0px -50% 0px" }} className="pointer-events-none absolute inset-x-0"
+              style={{ top: i ? `calc(50vh + ${(i - 0.5) * TRAVEL}vh)` : 0, height: i === 0 ? `calc(50vh + ${TRAVEL / 2}vh)` : i === STEPS.length - 1 ? undefined : `${TRAVEL}vh`, bottom: i === STEPS.length - 1 ? 0 : undefined }} />
+          ))}
+          <div className="sticky top-20 grid h-[min(calc(100dvh-6rem),700px)] grid-cols-2 items-center gap-10 overflow-hidden rounded-[20px] bg-white p-10 ring-1 ring-line">
+            <div>
+              <h2 className="text-4xl font-extrabold tracking-tight xl:text-5xl">{heading}</h2>
+              <ol className="mt-6 space-y-1.5">
+                {STEPS.map((s, i) => (
+                  <li key={s.title}>
+                    <button type="button" aria-current={step === i ? "step" : undefined} onClick={() => document.getElementById(`step-${i}`)?.scrollIntoView({ block: "center" })}
+                      className="w-full rounded-xl px-4 py-2.5 text-left transition-colors duration-300 hover:bg-primary-50 aria-[current]:bg-primary-100">
+                      <span className={`block font-display text-xl font-bold transition-colors duration-300 ${step === i ? "text-primary-700" : ""}`}>{s.title}</span>
+                      <span className="mt-0.5 block leading-snug text-ink-soft">{s.text}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <Stage step={step} />
+          </div>
         </div>
       </section>
     </MotionConfig>

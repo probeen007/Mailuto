@@ -61,7 +61,7 @@ export default function SubscriberModal({ subscriber, onClose, defaultGroupId = 
         </Field>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Next email on"><input type="date" className="input" value={form.nextSendDate} onChange={set("nextSendDate")} /></Field>
-          <Field label="Due date (optional)" hint="Fills {{nextDate}}."><input type="date" className="input" value={form.nextDate} onChange={set("nextDate")} /></Field>
+          <Field label="Due date (optional)" hint="The date shown in the email."><input type="date" className="input" value={form.nextDate} onChange={set("nextDate")} /></Field>
         </div>
         {group && first && (
           <p className="rounded-xl bg-primary-50 p-3 text-sm">
@@ -70,7 +70,7 @@ export default function SubscriberModal({ subscriber, onClose, defaultGroupId = 
         )}
         <details open={extras.length > 0}>
           <summary className="min-h-[44px] cursor-pointer py-2.5 font-semibold text-primary-700">Extra details for the email</summary>
-          <p className="mb-3 text-sm text-ink-soft">Add a detail such as amount, then use it in a template as {"{{amount}}"}.</p>
+          <p className="mb-3 text-sm text-ink-soft">Add something only this person has, such as an amount. You can then use it in any email.</p>
           <div className="space-y-2">
             {extras.map(([k, v], i) => (
               <div key={i} className="flex gap-2">

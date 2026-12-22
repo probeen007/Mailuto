@@ -24,11 +24,13 @@ export default function Control() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="in-control" className="mx-auto max-w-7xl px-4 pb-20 md:pb-28">
-        <div className="rounded-[20px] bg-white p-5 ring-1 ring-line sm:p-10">
+      <section id="in-control" className="mx-auto max-w-7xl px-4 pb-14 md:pb-20">
+        <div className="grid gap-x-12 gap-y-7 rounded-[20px] bg-white p-5 ring-1 ring-line sm:p-10 lg:grid-cols-[2fr_3fr] lg:items-center">
+          <div>
           <h2 className="max-w-[20ch] text-4xl font-extrabold tracking-tight md:text-5xl">Paid already? No reminder.</h2>
           <p className="mt-3 max-w-[55ch] text-lg text-ink-soft">One press skips this month and lines up the next. Go on, try it.</p>
-          <ul className="mt-8 divide-y divide-line border-y border-line">
+          </div>
+          <ul className="divide-y divide-line border-y border-line lg:border-y-0">
             {PEOPLE.map(([name, service], i) => (
               <li key={name} className="flex items-center gap-4 py-4">
                 <div className="min-w-0 flex-1 sm:grid sm:grid-cols-2 sm:items-center">
@@ -42,7 +44,7 @@ export default function Control() {
               </li>
             ))}
           </ul>
-          <dl className="mt-8 grid gap-6 md:grid-cols-[4fr_3fr_4fr]">
+          <dl className="grid gap-6 border-line md:grid-cols-3 lg:col-span-2 lg:border-t lg:pt-8">
             {FACTS.map(([title, text]) => <div key={title}><dt className="font-display text-lg font-bold">{title}</dt><dd className="mt-1 text-ink-soft">{text}</dd></div>)}
           </dl>
         </div>

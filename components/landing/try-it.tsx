@@ -31,11 +31,11 @@ export default function TryIt() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="try-it" className="mx-auto max-w-7xl px-4 py-20 md:py-28">
+      <section id="try-it" className="mx-auto max-w-7xl px-4 py-14 md:py-20">
         <h2 className="text-4xl font-extrabold tracking-tight md:text-5xl">Try it on yourself</h2>
         <p className="mt-3 max-w-[55ch] text-lg text-ink-soft">Change the details and watch the letter reprint. Nothing is sent.</p>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[2fr_3fr]">
+        <div className="mt-7 grid gap-4 lg:grid-cols-[2fr_3fr]">
           <div className="card space-y-5">
             <Field label="Name"><input className="input" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} /></Field>
             <Field label="What is it for?"><input className="input" value={service} maxLength={40} onChange={(e) => setService(e.target.value)} /></Field>

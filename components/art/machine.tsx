@@ -32,7 +32,7 @@ export default function Machine({ className }: { className?: string }) {
         <g key={n} className={`m-in m-${i + 1}`}>
           <rect x="40" y="322" width="96" height="116" rx="8" fill="#fff" />
           <rect x="50" y="338" width="76" height="22" rx="6" fill="#ffedbd" stroke="none" />
-          <text x="88" y="353.5" textAnchor="middle" fontSize="12.5" fill="#6b4000" stroke="none">{"{{name}}"}</text>
+          <text x="88" y="353.5" textAnchor="middle" fontSize="15" fill="#6b4000" stroke="none">Name</text>
           <path d="M54 380h68M54 396h68M54 412h40" stroke="#b7abff" strokeWidth="5" />
         </g>
       ))}
